@@ -3,11 +3,10 @@
 import { AnimatePresence, m } from "motion/react";
 import { useMemo, useState } from "react";
 import { Tabs } from "@/components/ui/Tabs";
-import { RenderPipeline } from "@/components/visuals/RenderPipeline";
 import { cn } from "@/lib/cn";
 import { Chip, IllustrativeTag, Segmented, Skel } from "./primitives";
 
-type View = "search" | "admin" | "performance";
+type View = "search" | "admin";
 
 const listings = [
   { id: 1, title: "Riverside apartment", beds: 2, area: 68, type: "sale", photos: true, district: "District 7" },
@@ -248,19 +247,8 @@ export function MosoPreview() {
         items={[
           { id: "search", label: "Search & map" },
           { id: "admin", label: "Admin · RBAC" },
-          { id: "performance", label: "Performance" },
         ]}
-        renderPanel={(v) =>
-          v === "search" ? (
-            <SearchView />
-          ) : v === "admin" ? (
-            <AdminView />
-          ) : (
-            <div className="max-w-xl">
-              <RenderPipeline />
-            </div>
-          )
-        }
+        renderPanel={(v) => (v === "search" ? <SearchView /> : <AdminView />)}
       />
     </div>
   );

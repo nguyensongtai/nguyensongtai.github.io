@@ -1,169 +1,361 @@
 import * as en from "./portfolio";
-import type { CaseStudy, JourneyStage, Principle } from "./types";
+import type { CaseStudy, Chapter, PerfGroup, SystemNode } from "./types";
 
 /**
- * Bản tiếng Việt. Số liệu, stack, đường dẫn và đoạn code dùng chung với bản
- * tiếng Anh (portfolio.ts); ở đây chỉ thay phần chữ. Cập nhật cả hai cùng lúc.
+ * Bản tiếng Việt. Số liệu, stack và đường dẫn dùng chung với bản tiếng Anh
+ * (portfolio.ts); ở đây chỉ thay phần chữ. Cập nhật cả hai cùng lúc.
  */
 export const profile: typeof en.profile = {
   ...en.profile,
   name: "Nguyễn Song Tài",
   availability: "Sẵn sàng cho cơ hội mới",
   location: "TP. Hồ Chí Minh, Việt Nam",
-  focus: ["React", "Next.js", "TypeScript", "Hiệu năng web", "Tích hợp AI"],
-  quote: { lead: "Mọi lập trình viên giỏi đều bắt đầu từ", accent: "một dòng code đầu tiên." },
-  intro:
-    "Tôi xây dựng các sản phẩm web hiện đại bằng React, Next.js và TypeScript, tập trung vào trải nghiệm người dùng, kiến trúc giao diện có khả năng mở rộng và hiệu năng ứng dụng.",
 };
 
-export const navigation: typeof en.navigation = [
-  { href: "#stage-1", label: "Hành trình" },
-  { href: "#projects", label: "Dự án" },
-  { href: "#approach", label: "Cách làm việc" },
-  { href: "#contact", label: "Liên hệ" },
+export const opening: typeof en.opening = {
+  ...en.opening,
+  kicker: "Một bộ phim tài liệu tương tác",
+  title: ["Phía sau", "dòng code"],
+  tagline: "Mỗi hệ thống đều có một câu chuyện",
+  subtitle: "Xây dựng hệ thống. Giải quyết vấn đề. Tạo nên những trải nghiệm số có ý nghĩa.",
+  intro:
+    "Tôi là Nguyễn Song Tài, Software Engineer với hơn 5 năm kinh nghiệm xây dựng sản phẩm số, nền tảng có khả năng mở rộng và hệ thống thông minh.",
+  start: "Bắt đầu hành trình",
+  explore: "Khám phá dự án",
+  credits: [
+    { label: "Nhân vật", value: "Nguyễn Song Tài" },
+    { label: "Bối cảnh", value: "TP. Hồ Chí Minh" },
+    { label: "Thời lượng", value: "2020 — nay" },
+  ],
+  scroll: "Cuộn để xem",
+};
+
+const [c1, c2, c3, c4, c5] = en.chapters;
+
+export const chapters: Chapter[] = [
+  {
+    ...c1,
+    title: "Nền móng",
+    period: "11/2020 — 03/2022",
+    context: "Digital agency phục vụ khách hàng doanh nghiệp, trong đó có Nissan và Philippine Airlines",
+    message: "Mọi hệ thống tốt đều bắt đầu từ một nền móng vững chắc.",
+    lead: "Chương đầu tiên trong sự nghiệp của tôi là ở một digital agency, xây dựng giao diện cho các thương hiệu lớn. Deadline cố định và quy trình review nghiêm ngặt khiến chất lượng trở thành một phần của công việc, không phải bước làm sau.",
+    points: [
+      "Xây dựng giao diện React responsive cho cổng thương mại điện tử và trình cấu hình xe của Nissan",
+      "Xây dựng giao diện cho luồng đặt vé của Philippine Airlines",
+      "Đảm bảo mọi giao diện đạt chuẩn WCAG và hiển thị tốt trên mọi thiết bị",
+      "Bàn giao dự án đúng deadline của agency, qua review nghiêm ngặt về QA, bảo mật và nhận diện thương hiệu",
+    ],
+  },
+  {
+    ...c2,
+    title: "Xây dựng ở quy mô lớn",
+    period: "04/2022 — 03/2024",
+    context: "Sàn thương mại điện tử mua bán xe máy tại Việt Nam",
+    message: "Làm ra sản phẩm là một chuyện. Làm cho sản phẩm chạy được ở quy mô lớn là chuyện khác.",
+    lead: "Ở OKXE, giao diện chính là việc kinh doanh: một sàn nơi mọi người đăng bán, tìm kiếm và mua xe máy. Trên các trang tin đăng nhiều truy cập, tốc độ tải quyết định cách người dùng duyệt tin.",
+    points: [
+      "Phát triển tính năng đăng tin, tìm kiếm và bộ lọc, thanh toán và dashboard người bán trong team Agile/Scrum",
+      "Tối ưu các trang tin đăng nhiều truy cập bằng lazy loading, tối ưu ảnh và code splitting",
+      "Tách logic dùng chung thành thư viện module tái sử dụng và tinh gọn CI/CD",
+    ],
+    scale: "Hơn 1,5 triệu người dùng · hơn 2 triệu tin đăng",
+    figures: [
+      { ...c2.figures![0], label: "tải trang tin đăng nhanh hơn" },
+      { ...c2.figures![1], label: "chu kỳ release ngắn hơn" },
+    ],
+  },
+  {
+    ...c3,
+    title: "Độ phức tạp & kiến trúc",
+    period: "03/2024 — 03/2025",
+    context: "CRM đa tenant cho các salon làm đẹp tại Hàn Quốc",
+    message: "Kỹ thuật tốt không chỉ là viết code. Đó là thiết kế những hệ thống vận hành ăn khớp với nhau.",
+    lead: "Một CRM mà nhân viên salon dùng cả ngày. Dữ liệu của từng salon phải tách biệt, và một thư viện component phải phục vụ nhiều theme của các tenant mà không làm hỏng theme nào.",
+    points: [
+      "Xây dựng bảng dữ liệu, lịch đặt hẹn và form đặt lịch từ bản Figma của team sản phẩm Hàn Quốc",
+      "Triển khai phân quyền theo vai trò, tách biệt hoàn toàn dữ liệu giữa các tenant",
+      "Duy trì thư viện component dùng chung cho nhiều theme của các tenant",
+    ],
+    scale: "Hơn 10.000 salon tại Hàn Quốc",
+    figures: [{ ...c3.figures![0], label: "lỗi UI ít hơn" }],
+  },
+  {
+    ...c4,
+    title: "Vượt ra ngoài full-stack",
+    period: "04/2025 — nay",
+    context: "Sàn bất động sản PropTech tại Việt Nam: web cho người dùng, nền tảng video, quản trị/CRM, ứng dụng mobile và dịch vụ AI",
+    message: "Từ xây dựng giao diện đến kiến tạo cả một hệ sinh thái.",
+    lead: "MOSO là nơi công việc của tôi không còn dừng ở trình duyệt. Bên cạnh web cho người dùng, tôi xây dựng nền tảng video từ đầu, làm công cụ quản trị, backend và background job, dựng pipeline triển khai và đóng góp cho dịch vụ trợ lý AI.",
+    scale: "Hơn 57.000 tin đăng đã xuất bản · hơn 170.000 tài khoản đăng ký",
+  },
+  {
+    ...c5,
+    title: "Chân trời tiếp theo",
+    period: "Những gì phía trước",
+    message: "Hành trình chưa dừng lại ở đây.",
+    lead: "Đây là định hướng, không phải thành tích. Một phần nối tiếp những gì tôi đang làm ở MOSO; phần còn lại là nơi tôi chủ động hướng tới.",
+  },
 ];
 
-export const journey: JourneyStage[] = [
-  {
-    ...en.journey[0],
-    title: "Những dòng code đầu tiên",
-    place: "Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM · Cao đẳng Công nghệ Thông tin",
-    lead: "Mọi thứ bắt đầu trong một căn phòng nhỏ vào ban đêm: một màn hình, một trình soạn thảo và trang web đầu tiên hiện lên.",
-    points: [
-      "Học Công nghệ Thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
-      "Bắt đầu tìm hiểu lập trình và phát triển giao diện web",
-      "Xây dựng nền tảng HTML, CSS và JavaScript",
+const eco = en.moso.ecosystem;
+const node = (id: string) => eco.nodes.find((n) => n.id === id)!;
+const perf = en.moso.performance;
+
+export const moso: typeof en.moso = {
+  ecosystem: {
+    ...eco,
+    label: "Hệ sinh thái",
+    title: "Một nền tảng, nhiều sản phẩm.",
+    intro: "Chọn một phần của hệ thống để xem tôi đã làm gì ở đó, và vai trò của tôi lớn đến đâu.",
+    note: "Sơ đồ rút gọn dựa trên CV, không phải sơ đồ kiến trúc nội bộ.",
+    tiers: { product: "Sản phẩm", service: "Dịch vụ", platform: "Nền tảng & triển khai" },
+    levels: { lead: "Vai trò chính", core: "Trực tiếp làm", contrib: "Đóng góp" },
+    nodes: [
+      {
+        ...node("web"),
+        kind: "Web cho người dùng",
+        role: "Người đóng góp nhiều nhất · ~50% commit",
+        points: [
+          "Xác thực: OTP qua số điện thoại, JWT middleware, làm mới token và Google One Tap",
+          "Luồng đăng tin bán và cho thuê",
+          "Tìm kiếm với gom cụm marker trên bản đồ",
+          "Trang chi tiết tin đăng, trang dự án, hồ sơ môi giới",
+          "Tham gia thiết kế lại giao diện trang ra mắt tháng 10/2026",
+          "Technical SEO: JSON-LD, sitemap động và chia nhỏ, URL slug với redirect vĩnh viễn, trả đúng mã 404 với streaming SSR, IndexNow, llms.txt",
+          "Kiểm tra SEO và Core Web Vitals hằng tuần bằng GitHub Actions",
+        ],
+      },
+      {
+        ...node("video"),
+        kind: "Nền tảng video",
+        role: "Lập trình viên chính · xây dựng từ đầu",
+        points: [
+          "Feed video với bộ lọc phía server",
+          "Trang xem video HLS",
+          "Feed Shorts dạng dọc",
+          "Bình luận, và kênh có thể theo dõi",
+          "Creator studio với upload trực tiếp lên storage",
+        ],
+      },
+      {
+        ...node("admin"),
+        name: "Quản trị & CRM",
+        kind: "Công cụ nội bộ",
+        role: "Người đóng góp nhiều nhất · ~37% commit",
+        points: [
+          "Kiểm duyệt tin đăng",
+          "Quy trình công việc cho telesales",
+          "Dashboard phân tích",
+          "Màn hình nhân sự và phân quyền",
+          "Chuyển các trang danh sách sang một mẫu bảng dùng chung, nhờ đó sửa được dark mode trên 77 trang",
+        ],
+      },
+      {
+        ...node("mobile"),
+        name: "Ứng dụng mobile",
+        role: "Đóng góp",
+        points: ["Luồng đăng tin dùng chung giữa ứng dụng và Zalo Mini App", "Phát hành cập nhật qua OTA"],
+      },
+      {
+        ...node("backend"),
+        kind: "Dịch vụ Node.js",
+        role: "Trực tiếp làm: tính năng và sửa lỗi",
+        points: [
+          "Backend cho nền tảng video",
+          "Chu kỳ tính phí tin đăng",
+          "Kiểm tra trùng địa chỉ phía server",
+          "Sửa lỗi lộ dữ liệu qua API đọc ẩn danh",
+          "Cảnh báo lỗi qua Slack",
+        ],
+      },
+      {
+        ...node("ai"),
+        name: "Trợ lý AI",
+        kind: "Dịch vụ LangGraph",
+        role: "Đóng góp",
+        points: [
+          "Helm CI/CD có rollback",
+          "Chuyển đổi giữa OpenAI và Anthropic làm nhà cung cấp model",
+          "Giới hạn ở cấp công cụ cho những gì trợ lý được phép làm",
+          "Test case xây dựng từ phản hồi người dùng",
+          "Các tính năng AI trước đó ở MOSO: chat tìm nhà dạng streaming, tìm kiếm RAG có trích nguồn, và một MCP server",
+        ],
+      },
+      {
+        ...node("jobs"),
+        name: "Job xử lý ảnh",
+        kind: "Xử lý nền",
+        role: "Trực tiếp làm",
+        points: ["Background job tạo sẵn ảnh AVIF và WebP, để trang không phải chờ xử lý ảnh"],
+      },
+      {
+        ...node("delivery"),
+        name: "CI & triển khai",
+        kind: "Pipeline triển khai",
+        role: "Dựng cho các dự án mới",
+        points: [
+          "CI cho mọi pull request: lint, typecheck và build",
+          "Triển khai bằng Docker và Google Cloud Build cho các dự án mới",
+        ],
+      },
+    ] satisfies SystemNode[] as SystemNode[],
+  },
+
+  performance: {
+    ...perf,
+    label: "Hiệu năng",
+    title: "Từng giây đều có ý nghĩa.",
+    intro: "Trên điện thoại, tốc độ là điều người dùng cảm nhận đầu tiên. Đây là số đo trước và sau từ công việc của tôi ở MOSO, kèm nơi đo.",
+    groups: [
+      {
+        ...perf.groups[0],
+        goodLabel: "tốt ≤ 2.5s",
+        rows: perf.groups[0].rows.map((r) => ({
+          ...r,
+          page: ({ Home: "Trang chủ", Watch: "Trang xem", Shorts: "Shorts", "Listing detail": "Chi tiết tin đăng" } as Record<string, string>)[r.page],
+          source: r.source === "Lab" ? "Đo lab" : "Production · Lighthouse mobile",
+        })),
+      },
+      {
+        ...perf.groups[1],
+        goodLabel: "tốt ≤ 0.1",
+        rows: perf.groups[1].rows.map((r) => ({ ...r, page: "Trang dự án", source: "Đo lab" })),
+      },
+      {
+        ...perf.groups[2],
+        metric: "JavaScript ban đầu",
+        rows: perf.groups[2].rows.map((r) => ({ ...r, page: "Toàn site, gzip", source: "Đo lab" })),
+      },
+    ] satisfies PerfGroup[] as PerfGroup[],
+    leversLabel: "Đòn bẩy chính",
+    levers: [
+      "Ưu tiên tải ảnh LCP",
+      "Ảnh AVIF",
+      "Font tự host, đã subset",
+      "Payload RSC nhỏ hơn",
+      "Lazy loading",
+      "Không tải video trước khi người dùng bấm",
     ],
   },
-  {
-    ...en.journey[1],
-    title: "Những bước chân đầu tiên trong ngành",
-    lead: "Một digital agency, khách hàng doanh nghiệp và deadline thật: nơi giao diện trở thành sản phẩm mà người khác dựa vào.",
-    points: [
-      "Xây dựng giao diện React responsive, đạt chuẩn WCAG cho cổng thương mại điện tử và công cụ cấu hình xe của Nissan, cùng luồng đặt vé của Philippine Airlines",
-      "Bàn giao dự án đúng deadline của agency, qua các vòng kiểm duyệt nghiêm ngặt về QA, bảo mật và nhận diện thương hiệu",
-      "Học cách phối hợp với team và phát triển tính năng theo yêu cầu của khách hàng",
-    ],
+
+  standard: {
+    ...en.moso.standard,
+    label: "Kiến trúc",
+    title: "Một chuẩn frontend, chín repository production.",
+    body: "Tôi xây dựng chuẩn kiến trúc frontend (cấu trúc thư mục, quy ước API và i18n, chiến lược test) và hướng dẫn đồng đội áp dụng qua code review.",
+    reposLabel: "repository production đã áp dụng",
+    figureLabel: "thời gian onboarding developer mới giảm",
   },
-  {
-    ...en.journey[2],
-    title: "Xây dựng sản phẩm thực tế",
-    lead: "Hai sản phẩm được dùng hằng ngày ở quy mô lớn: sàn mua bán xe máy với hơn 1,5 triệu người dùng, rồi CRM đa tenant cho hơn 10.000 salon tại Hàn Quốc.",
-    points: [
-      "Nghiệp vụ phức tạp: đăng tin, tìm kiếm và bộ lọc, thanh toán, dashboard người bán, lịch đặt hẹn và bảng dữ liệu",
-      "Component tái sử dụng: thư viện module dùng chung ở OKXE và thư viện component đa theme ở Ahasoft",
-      "Phân quyền và luồng dữ liệu theo vai trò, tách biệt hoàn toàn dữ liệu giữa các tenant",
-      "Code nhanh hơn, dễ bảo trì hơn: trang tin đăng tải nhanh hơn ~30%, chu kỳ release ngắn hơn ~30%, lỗi UI giảm ~20%",
-    ],
-  },
-  {
-    ...en.journey[3],
-    era: "2025 — nay",
-    title: "Frontend engineering hiện đại",
-    lead: "Dẫn dắt phần frontend của moso.vn, sàn bất động sản PropTech với hơn 24.000 tin đăng đang hoạt động: kiến trúc, hiệu năng, SEO và tính năng AI chạy production.",
-    points: [
-      "React, Next.js 15 và TypeScript, với React Server Components và streaming SSR",
-      "Phát triển theo hướng component, theo một chuẩn kiến trúc được 9 repository production áp dụng",
-      "Technical SEO và Core Web Vitals: LCP trên mobile giảm ~40%, điểm Lighthouse performance từ 40 lên 70",
-      "Tối ưu bundle và tốc độ tải cho mobile: code splitting, tải ảnh và font, cache qua CDN",
-      "AI ở nơi thực sự giúp người dùng: chat streaming, tìm kiếm RAG có dẫn nguồn, agent LangGraph với MCP server",
-    ],
-  },
-  {
-    ...en.journey[4],
-    era: "Tiếp theo",
-    title: "Vượt qua đường chân trời",
-    place: "Cách tôi làm việc và hướng đi tiếp theo",
-    lead: "Từ đỉnh của con đường, cả thành phố hiện ra: những sản phẩm, những người dùng chúng và các hệ thống phía sau.",
-    points: [
-      "Bắt đầu từ bài toán sản phẩm, rồi mới chọn chiến lược rendering, dữ liệu và component phù hợp",
-      "Xem chất lượng code, hiệu năng và khả năng mở rộng là mặc định, không phải việc dọn dẹp về sau",
-      "Hướng tới full-stack engineering: đã làm thực tế với Node.js, Fastify, MongoDB và Elasticsearch phía sau moso.vn",
-    ],
-  },
-];
+};
+
+export const frontier: typeof en.frontier = {
+  ...en.frontier,
+  practiceLabel: "Đã làm trong thực tế",
+  practiceNote: "Những việc tôi đang làm hằng ngày, như đã kể ở trên",
+  practice: [
+    { area: "Phát triển sản phẩm full-stack", evidence: "Next.js và React ở phía trước; Node.js, MongoDB và Elasticsearch phía sau" },
+    { area: "Triển khai trên cloud", evidence: "Docker, Google Cloud Build và Cloud Run Jobs; CI cho mọi pull request" },
+    { area: "Dịch vụ AI", evidence: "Đóng góp cho dịch vụ trợ lý LangGraph viết bằng Python và FastAPI" },
+    { area: "Hiệu năng & SEO", evidence: "Core Web Vitals đo bằng Lighthouse và kiểm tra hằng tuần trong CI" },
+  ],
+  directionLabel: "Đang hướng tới",
+  directionNote: "Những hướng tôi đang phát triển, không phải kinh nghiệm tôi khẳng định",
+  directions: [
+    { title: "AI Engineering", note: "Xây dựng tính năng AI như mọi phần khác của sản phẩm: có giới hạn, có test, có phương án dự phòng" },
+    { title: "LLM & RAG", note: "Truy xuất có dẫn nguồn, để mọi câu trả lời đều kiểm chứng được" },
+    { title: "Agentic AI", note: "Agent dùng công cụ an toàn, trong giới hạn rõ ràng" },
+    { title: "Kiến trúc hệ thống", note: "Cách sản phẩm, dịch vụ và dữ liệu ăn khớp với nhau, vượt ra ngoài một codebase" },
+    { title: "Hạ tầng cloud", note: "Xa hơn việc triển khai: mở rộng, quan sát hệ thống và chi phí" },
+    { title: "Sản phẩm số có khả năng mở rộng", note: "Sản phẩm vẫn nhanh và dễ bảo trì khi lớn lên" },
+  ],
+  toolkitLabel: "Công cụ",
+  toolkitNote: "Những gì tôi đang dùng. Không có thanh phần trăm.",
+  toolkit: en.frontier.toolkit.map((g) => ({
+    ...g,
+    group:
+      ({ "UI & styling": "UI & giao diện", "State & data": "State & dữ liệu", Also: "Khác" } as Record<string, string>)[g.group] ?? g.group,
+    items: g.items.map((i) => (i === "Image & font optimization" ? "Tối ưu ảnh & font" : i === "Helm (basic)" ? "Helm (cơ bản)" : i)),
+  })),
+};
+
+export const ending: typeof en.ending = {
+  title: "Cùng xây dựng điều gì đó",
+  headline: ["Mỗi dòng code đều xây nên một điều gì đó.", "Mỗi ý tưởng đều bắt đầu từ đâu đó."],
+  cta: "Bạn có một ý tưởng thú vị? Hãy cùng nhau hiện thực hoá nó.",
+  write: "Gửi email cho tôi",
+  credits: "Liên hệ",
+};
 
 const study = (id: string) => en.caseStudies.find((s) => s.id === id)!;
-const moso = study("moso");
+const mosoStudy = study("moso");
 const salon = study("salon");
 const okxe = study("okxe");
 
 export const caseStudies: CaseStudy[] = [
   {
-    ...moso,
-    kicker: "Nền tảng PropTech",
+    ...mosoStudy,
+    kicker: "Nền tảng PropTech · Việt Nam",
     period: "04/2025 — nay",
     summary:
-      "Tôi dẫn dắt phần frontend của một sàn bất động sản: tìm kiếm, đăng tin, danh bạ môi giới, khám phá dự án trên bản đồ, trang quản trị/CRM và tính năng tìm nhà bằng AI.",
+      "Một sàn bất động sản gồm web cho người dùng, nền tảng video, công cụ quản trị/CRM, ứng dụng mobile và dịch vụ AI. Tôi là người đóng góp nhiều nhất cho moso.vn, xây dựng video.moso.vn từ đầu, và làm việc xuyên suốt backend lẫn pipeline triển khai.",
     challenge:
-      "Một sàn nhiều nội dung phải tải nhanh trên mobile, mọi trang tin đăng và dự án phải được index, và code phải dễ bảo trì trong khi sản phẩm liên tục mở rộng: công cụ quản trị/CRM, ứng dụng mobile, dịch vụ AI.",
+      "Một sàn nhiều nội dung phải tải nhanh trên điện thoại, mọi trang tin đăng và dự án phải được index, và code phải dễ bảo trì trong khi sản phẩm liên tục mở rộng: video, công cụ quản trị, ứng dụng mobile và dịch vụ AI.",
     decisions: [
       {
-        title: "Xem hiệu năng là bài toán rendering",
-        body: "Tôi tinh chỉnh streaming SSR và hydration, chia code theo route, làm lại cách tải ảnh và font, đưa các response có thể cache lên CDN. Điểm lab trở thành mục tiêu theo dõi liên tục, không phải một lần audit.",
+        title: "Xem tốc độ là bài toán thứ tự tải",
+        body: "Ảnh LCP được ưu tiên và dùng AVIF, font tự host và đã subset, payload RSC nhỏ hơn, phần UI không quan trọng được lazy load, và không tải video nào trước khi người dùng yêu cầu.",
       },
       {
-        title: "Đưa SEO vào ngay mô hình trang",
-        body: "JSON-LD, sitemap động, metadata và Open Graph được sinh cho mọi trang tin đăng và dự án, nên trang mới mặc định đã được index.",
+        title: "Mặc định mọi trang đều được index",
+        body: "JSON-LD, sitemap động và chia nhỏ, URL slug với redirect vĩnh viễn, trả đúng mã 404 với streaming SSR, IndexNow và llms.txt, cùng kiểm tra SEO và Core Web Vitals hằng tuần trong GitHub Actions.",
       },
       {
-        title: "Một chuẩn kiến trúc cho chín repo",
-        body: "Cấu trúc thư mục, quy ước API và i18n, chiến lược test, kèm công cụ codegen và prompt sinh module đúng chuẩn. Tôi hướng dẫn team áp dụng qua code review.",
+        title: "Một mẫu bảng cho toàn bộ trang quản trị",
+        body: "Đưa các trang danh sách về một mẫu bảng dùng chung nên một lần sửa có hiệu lực ở mọi nơi: dark mode được sửa trên 77 trang.",
       },
       {
-        title: "Mô hình hoá quyền, không phải nút bấm",
-        body: "Tôi thiết kế RBAC đa tenant xuyên suốt UI và backend cho các module quản trị/CRM (xác minh giao dịch, telesales, nhân sự, báo cáo), để quy tắc truy cập nằm ở một nơi.",
+        title: "Làm việc nặng trước khi có request",
+        body: "Background job trên Cloud Run Jobs tạo sẵn ảnh AVIF và WebP, để trang không phải chờ xử lý ảnh.",
       },
     ],
     owned: [
-      "Frontend cho tìm kiếm, đăng tin, danh bạ môi giới và trang dự án trên bản đồ",
-      "Tối ưu hiệu năng: streaming SSR, hydration, code splitting, tải ảnh/font và cache CDN",
-      "Nền tảng technical SEO: JSON-LD, sitemap động, metadata, Open Graph",
-      "Chuẩn kiến trúc frontend, cùng công cụ codegen và prompt",
-      "Thiết kế RBAC đa tenant xuyên suốt UI và backend",
-      "Chat tìm nhà bằng AI, tìm kiếm RAG, dịch vụ agent LangGraph với MCP server",
+      "moso.vn: xác thực, luồng đăng tin, tìm kiếm trên bản đồ, trang chi tiết tin đăng và dự án, hồ sơ môi giới",
+      "video.moso.vn từ đầu: feed, trang xem HLS, Shorts, bình luận, kênh, creator studio",
+      "Hiệu năng và technical SEO trên cả hai site",
+      "Các màn hình quản trị/CRM và mẫu bảng dùng chung",
+      "Tính năng và sửa lỗi backend; job xử lý ảnh trên Cloud Run Jobs",
+      "CI và triển khai Docker + Google Cloud Build cho các dự án mới",
     ],
     teamContext: [
-      "Phối hợp cùng Product, Design và Backend.",
-      "Quy mô nền tảng (hơn 24.000 tin đăng, hơn 26.000 người dùng) là kết quả của cả công ty; phần frontend ở trên góp phần vào đó.",
-      "Tăng trưởng organic được đo trong sáu tháng sau khi nền tảng SEO ra mắt.",
+      "Web moso.vn: người đóng góp nhiều nhất (~50% commit). Quản trị/CRM: người đóng góp nhiều nhất (~37% commit).",
+      "Dịch vụ trợ lý AI và ứng dụng mobile: đóng góp.",
+      "Quy mô nền tảng (hơn 57.000 tin đăng đã xuất bản, hơn 170.000 tài khoản) là kết quả của cả công ty.",
     ],
     metrics: [
-      { ...moso.metrics[0], label: "LCP trên mobile giảm", context: "Nhờ streaming SSR, hydration, code splitting, tải ảnh/font và cache CDN." },
-      { ...moso.metrics[1], label: "điểm Lighthouse performance (+75%)", context: "Điểm lab, được theo dõi như một mục tiêu liên tục." },
-      { ...moso.metrics[2], label: "tăng trưởng traffic organic", context: "Trong vòng sáu tháng sau nền tảng technical SEO." },
-      {
-        ...moso.metrics[3],
-        label: "onboarding developer nhanh hơn",
-        context: "Chuẩn kiến trúc được 9 repository production áp dụng. Codegen giúp thời gian dựng module mới giảm ~50%.",
-      },
-      { ...moso.metrics[4], label: "tin đăng · hơn 26.000 người dùng", context: "Quy mô nền tảng. Kết quả của cả team." },
+      { ...mosoStudy.metrics[0], label: "LCP trang chi tiết tin đăng", context: "moso.vn, đo lab." },
+      { ...mosoStudy.metrics[1], label: "LCP trang Shorts", context: "video.moso.vn, production, Lighthouse mobile." },
+      { ...mosoStudy.metrics[2], label: "tin đăng đã xuất bản · hơn 170.000 tài khoản", context: "Quy mô nền tảng. Kết quả của cả công ty." },
     ],
     details: [
       {
-        title: "Rendering và hiệu năng",
+        title: "Đòn bẩy hiệu năng",
         items: [
-          "Streaming SSR để khung trang hiển thị trước khi các phần nặng dữ liệu tải xong",
-          "Tinh chỉnh hydration để giảm việc trên main thread ở mobile",
-          "Code splitting theo route và lazy load phần UI không quan trọng",
-          "Chiến lược tải ảnh và font cho các trang nhiều tin đăng",
-          "Cache CDN cho các response có thể cache",
+          "Ưu tiên ảnh LCP và dùng AVIF",
+          "Font tự host, đã subset",
+          "Payload React Server Component nhỏ hơn",
+          "Lazy load phần UI không quan trọng",
+          "Không tải video trước khi người dùng bấm",
         ],
       },
       {
         title: "Technical SEO",
         items: [
-          "JSON-LD structured data trên trang tin đăng và dự án",
-          "Sitemap động bám theo kho tin đăng thực tế",
-          "Metadata và Open Graph riêng cho từng trang",
-        ],
-      },
-      {
-        title: "Kiến trúc và công cụ",
-        items: [
-          "Quy ước chung cho cấu trúc thư mục, lớp API, i18n và test",
-          "Công cụ codegen và prompt sinh module đúng chuẩn (dựng nhanh hơn ~50%)",
-          "Hướng dẫn áp dụng qua code review trên 9 repository production",
+          "JSON-LD trên trang tin đăng và dự án",
+          "Sitemap động và chia nhỏ",
+          "URL slug với redirect vĩnh viễn",
+          "Trả đúng mã 404 với streaming SSR",
+          "IndexNow và llms.txt",
         ],
       },
     ],
@@ -253,142 +445,42 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-const principle = (id: string) => en.principles.find((p) => p.id === id)!;
-const translate = (id: string, t: Pick<Principle, "title" | "statement" | "practice"> & { label: string }): Principle => {
-  const p = principle(id);
-  return { ...p, title: t.title, statement: t.statement, practice: t.practice, snippet: { ...p.snippet, label: t.label } };
-};
-
-export const principles: Principle[] = [
-  translate("architecture", {
-    title: "Kiến trúc frontend và design system tái sử dụng",
-    statement: "Tôi xem các quy ước như một sản phẩm dành cho những kỹ sư khác sử dụng.",
-    practice: [
-      "Định nghĩa chuẩn kiến trúc (cấu trúc, quy ước API và i18n, chiến lược test) được 9 repo production áp dụng",
-      "Xây dựng công cụ codegen và prompt sinh module đúng chuẩn, giảm ~50% thời gian dựng",
-      "Duy trì thư viện component đa theme, giúp lỗi UI giảm ~20%",
-    ],
-    label: "cấu trúc module · minh hoạ",
-  }),
-  translate("performance", {
-    title: "Tối ưu hiệu năng và Core Web Vitals",
-    statement: "Đo trước, rồi mới xử lý điểm nghẽn. Không bao giờ tối ưu theo phỏng đoán.",
-    practice: [
-      "Giảm ~40% LCP trên mobile cho moso.vn và nâng điểm Lighthouse performance từ 40 lên 70",
-      "Giảm ~30% thời gian tải trang trên các trang tin đăng nhiều truy cập của OKXE",
-      "Dùng điểm lab làm mục tiêu để tiếp tục cải thiện, không phải vạch đích",
-    ],
-    label: "stream phần chậm · pattern",
-  }),
-  translate("seo", {
-    title: "Technical SEO, SSR và chiến lược rendering",
-    statement: "Trên một sàn giao dịch, mỗi tin đăng là một landing page.",
-    practice: [
-      "Xây dựng JSON-LD, sitemap động, metadata và Open Graph cho mọi trang tin đăng và dự án",
-      "Tăng ~30% traffic organic trong vòng sáu tháng",
-      "Chọn SSR, streaming hay static rendering cho từng trang theo nội dung của nó",
-    ],
-    label: "structured data · pattern",
-  }),
-  translate("workflows", {
-    title: "Nghiệp vụ phức tạp và giao diện đa tenant",
-    statement: "Mô hình hoá quyền, không phải nút bấm.",
-    practice: [
-      "Thiết kế RBAC đa tenant xuyên suốt UI và backend cho các module quản trị/CRM của MOSO",
-      "Xây dựng phân quyền theo vai trò, tách biệt hoàn toàn theo tenant cho CRM hơn 10.000 salon",
-      "Xây dựng lịch đặt hẹn, bảng dữ liệu dày đặc và form nhiều bước",
-    ],
-    label: "một quy tắc, áp dụng mọi nơi · pattern",
-  }),
-  translate("ai", {
-    title: "Tích hợp AI, tìm kiếm RAG và trải nghiệm streaming",
-    statement: "Tôi phát triển tính năng AI với cùng sự chặt chẽ như mọi phần khác của sản phẩm.",
-    practice: [
-      "Xây dựng chat tìm nhà bằng AI dạng streaming với trạng thái đang xử lý rõ ràng",
-      "Xây dựng tìm kiếm RAG có hiển thị nguồn, để mọi câu trả lời đều kiểm chứng được",
-      "Xây dựng dịch vụ agent LangGraph và MCP server phía sau",
-    ],
-    label: "hiển thị một stream · pattern",
-  }),
-  translate("delivery", {
-    title: "Phối hợp liên chức năng và chất lượng code",
-    statement: "Frontend tốt bắt đầu từ buổi trao đổi yêu cầu, trước khi viết dòng code nào.",
-    practice: [
-      "Làm việc cùng Product, Design và Backend từ yêu cầu đến khi release",
-      "Hướng dẫn đồng đội qua code review thay vì chỉ viết tài liệu quy tắc",
-      "Bàn giao dự án agency đúng deadline qua các vòng kiểm duyệt QA, bảo mật và thương hiệu",
-    ],
-    label: "checklist review · minh hoạ",
-  }),
-];
-
-export const ai: typeof en.ai = {
-  title: "Tính năng AI, được xây dựng như mọi phần khác của sản phẩm",
-  intro:
-    "Ở MOSO, tôi xây dựng tính năng tìm nhà bằng AI từ đầu đến cuối: giao diện chat streaming, tìm kiếm RAG có hiển thị nguồn, và dịch vụ agent LangGraph phía sau, kèm MCP server cung cấp các công cụ của nó.",
-  pillars: [
-    {
-      id: "chat",
-      label: "Chat tìm nhà dạng streaming",
-      body: "Câu trả lời hiện ra ngay khi được sinh, với trạng thái đang xử lý, kết quả một phần và lỗi rõ ràng. Người dùng thấy tiến trình ngay thay vì nhìn vòng xoay chờ.",
-    },
-    {
-      id: "rag",
-      label: "Tìm kiếm RAG có dẫn nguồn",
-      body: "Kết quả dựa trên các tin đăng được truy xuất và hiển thị kèm nguồn, để người dùng kiểm tra câu trả lời và mở thẳng tin đăng.",
-    },
-    {
-      id: "agent",
-      label: "Agent LangGraph + MCP server",
-      body: "Dịch vụ agent LangGraph điều phối các công cụ (tìm bất động sản, tra cứu vị trí, kiến thức). MCP server cung cấp các công cụ đó cho client khác qua một giao diện chuẩn.",
-    },
-  ],
-};
-
-export const toolkit: typeof en.toolkit = en.toolkit.map((g) => ({
-  ...g,
-  group:
-    ({ "UI & styling": "UI và styling", "State & data": "State và dữ liệu", "Performance & SEO": "Hiệu năng và SEO" } as Record<string, string>)[
-      g.group
-    ] ?? g.group,
-}));
-
 export const meta: typeof en.meta = {
   lang: "vi",
   ogLocale: "vi_VN",
-  title: "Nguyễn Song Tài — Frontend Developer",
+  title: "Phía sau dòng code — Nguyễn Song Tài, Software Engineer",
   description:
-    "Frontend Developer tại TP. Hồ Chí Minh với hơn 5 năm xây dựng sản phẩm bằng React, Next.js và TypeScript. Một hành trình tương tác từ dòng code đầu tiên đến kiến trúc frontend, Core Web Vitals, technical SEO và tính năng AI.",
+    "Portfolio dạng phim tài liệu tương tác. Nguyễn Song Tài, Software Engineer tại TP. Hồ Chí Minh với hơn 5 năm xây dựng sản phẩm web: từ frontend ở Sutrix, OKXE và Ahasoft đến full-stack, cloud và AI ở MOSO.",
 };
 
 export const ui: typeof en.ui = {
   skip: "Chuyển đến nội dung",
   header: {
-    brandRole: "Frontend",
     primaryNav: "Điều hướng chính",
-    mobileNav: "Điều hướng",
-    menu: "Menu",
-    openMenu: "Mở menu",
-    closeMenu: "Đóng menu",
+    chapters: "Các chương",
+    chapterIndex: "Mục lục các chương",
     downloadCv: "Tải CV",
     toDark: "Chuyển sang giao diện tối",
     toLight: "Chuyển sang giao diện sáng",
     language: "English",
     languageShort: "EN",
   },
-  rail: { label: "Hành trình", start: "Khởi đầu", contact: "Liên hệ" },
-  hero: {
-    eyebrow: "Hành trình của một developer",
-    explore: "Khám phá hành trình",
-    projects: "Xem dự án",
-    downloadCv: "Tải CV",
-    experience: "Kinh nghiệm",
-    years: "năm · frontend",
-    focus: "Trọng tâm",
-    scroll: "Cuộn để bắt đầu",
+  parts: { opening: "Mở đầu", ending: "Kết", chapter: "Chương" },
+  rail: { label: "Các chương" },
+  chapter: {
+    company: "Công ty",
+    role: "Vai trò",
+    period: "Thời gian",
+    about: "Giới thiệu",
+    stack: "Công nghệ",
+    scale: "Quy mô",
+    scaleNote: "Quy mô sản phẩm, kết quả của cả team",
+    did: "Những việc tôi đã làm",
+    caseFile: "Hồ sơ dự án",
+    open: "Mở",
+    close: "Đóng",
+    caseNote: "Bản dựng lại có tương tác với dữ liệu mẫu, không phải ảnh chụp sản phẩm thật",
   },
-  stage: { stop: "Chặng", technologies: "Công nghệ" },
-  previewNote: "Điểm dừng dự án · bản dựng lại có tương tác với dữ liệu mẫu, không phải ảnh chụp sản phẩm thật",
   caseStudy: {
     role: "Vai trò",
     period: "Thời gian",
@@ -403,31 +495,24 @@ export const ui: typeof en.ui = {
     details: "Chi tiết kỹ thuật",
   },
   attribution: { personal: "Tôi trực tiếp làm", outcome: "Kết quả từ phần tôi làm", team: "Quy mô sản phẩm / team" },
-  ai: { label: "AI engineering" },
-  approach: {
-    label: "Cách làm việc",
-    title: "Cách tôi tư duy về frontend.",
-    intro: "Sáu mảng tôi thường được tin tưởng giao phó, mỗi mảng đều có sản phẩm thực tế chứng minh. Chọn một mảng để xem cách tôi áp dụng.",
-    inPractice: "Trong thực tế",
-    toolkit: "Công cụ",
-    toolkitNote: "Những gì tôi dùng trong production. Không có thanh phần trăm.",
-  },
-  contact: {
-    eyebrow: "Cuối con đường",
-    label: "Liên hệ",
-    lead: "Cùng xây dựng những sản phẩm",
-    accent: "vận hành mượt mà.",
-    body: "Tôi đang sẵn sàng cho cơ hội mới. Cách nhanh nhất để liên hệ là email. CV có đầy đủ thông tin chi tiết.",
+  ecosystem: { stack: "Công nghệ", myRole: "Vai trò của tôi", select: "Các phần của nền tảng MOSO" },
+  performance: { before: "Trước", after: "Sau" },
+  ending: {
+    email: "Email",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    website: "Website",
     copy: "Sao chép email",
     copied: "Đã sao chép",
     downloadCv: "Tải CV",
-    portrait: "Ảnh chân dung Nguyễn Song Tài",
+    portrait: "Chân dung Nguyễn Song Tài",
+    caption: "Nguyễn Song Tài · TP. Hồ Chí Minh",
   },
   footer: {
-    thanks: "Cảm ơn bạn đã đọc",
-    built: "Tự thiết kế và xây dựng với Next.js, TypeScript, Tailwind CSS và Motion.",
+    thanks: "Cảm ơn bạn đã xem",
+    built: "Tự thiết kế và xây dựng bằng Next.js, TypeScript, Tailwind CSS, three.js và Motion.",
     source: "Xem mã nguồn",
     dateLocale: "vi-VN",
   },
-  canvas: { loading: "Đang tải hành trình", next: "Tiếp theo" },
+  canvas: { loading: "Đang tải thước phim", next: "Tiếp" },
 };

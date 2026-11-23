@@ -17,7 +17,7 @@ export function buildMetadata(locale: Locale): Metadata {
     applicationName: profile.name,
     authors: [{ name: profile.name, url: profile.url }],
     creator: profile.name,
-    keywords: ["Frontend Developer", "React", "Next.js", "TypeScript", "Web Performance", "Core Web Vitals", "Technical SEO", "AI Integration", "Ho Chi Minh City", "Vietnam"],
+    keywords: ["Software Engineer", "Full-stack Developer", "Frontend", "React", "Next.js", "TypeScript", "Node.js", "Core Web Vitals", "Technical SEO", "Google Cloud", "AI Engineering", "Ho Chi Minh City", "Vietnam"],
     alternates: {
       canonical: LOCALE_PATH[locale],
       languages: { en: LOCALE_PATH.en, vi: LOCALE_PATH.vi, "x-default": LOCALE_PATH.en },
@@ -40,7 +40,7 @@ export function buildMetadata(locale: Locale): Metadata {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0a1128",
+  themeColor: "#0a0c12",
   colorScheme: "dark",
 };
 
@@ -55,7 +55,7 @@ export function RootShell({ locale, fontClass, children }: { locale: Locale; fon
     email: `mailto:${profile.email}`,
     address: { "@type": "PostalAddress", addressLocality: "Ho Chi Minh City", addressCountry: "VN" },
     sameAs: [profile.links.linkedin, profile.links.github],
-    knowsAbout: ["React", "Next.js", "TypeScript", "Web performance", "Technical SEO", "AI integration"],
+    knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "MongoDB", "Web performance", "Technical SEO", "Google Cloud", "AI engineering"],
   };
   return (
     <html lang={locale} data-theme="dark" suppressHydrationWarning className={fontClass}>

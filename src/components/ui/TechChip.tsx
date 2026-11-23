@@ -25,10 +25,30 @@ const MARKS: Record<string, [background: string, foreground: string, mark: strin
   MongoDB: ["#47a248", "#fff", "M"],
   Elasticsearch: ["#fec514", "#111", "E"],
   Docker: ["#2496ed", "#fff", "D"],
+  "Next.js": ["#000", "#fff", "N"],
+  "Next.js 16": ["#000", "#fff", "N"],
+  "React 19": ["#61dafb", "#0b1020", "R"],
+  "TanStack Query": ["#ff4154", "#fff", "TQ"],
+  "shadcn/ui": ["#18181b", "#fff", "/"],
+  "hls.js": ["#f05a28", "#fff", "▶"],
+  Zustand: ["#443e38", "#fff", "Z"],
+  "next-intl": ["#0f766e", "#fff", "i18n"],
+  Python: ["#3776ab", "#ffd43b", "Py"],
+  FastAPI: ["#009688", "#fff", "F"],
+  "OpenAI API": ["#10a37f", "#fff", "AI"],
+  "Anthropic API": ["#d97757", "#fff", "A"],
+  "Google Cloud": ["#4285f4", "#fff", "G"],
+  "Google Cloud Build": ["#4285f4", "#fff", "G"],
+  "Cloud Run": ["#4285f4", "#fff", "CR"],
+  "GitHub Actions": ["#2088ff", "#fff", "GH"],
+  "React Native": ["#61dafb", "#0b1020", "RN"],
+  "Zalo Mini App": ["#0068ff", "#fff", "Z"],
+  AVIF: ["#5b6b8c", "#fff", "img"],
+  WebP: ["#5b6b8c", "#fff", "img"],
 };
 
 export function TechChip({ name, className }: { name: string; className?: string }) {
-  const [bg, fg, mark] = MARKS[name] ?? ["var(--accent)", "#fff", name[0]];
+  const [bg, fg, mark] = MARKS[name] ?? ["var(--accent)", "var(--paper)", name[0]];
   return (
     <span
       className={cn(

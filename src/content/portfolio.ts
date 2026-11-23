@@ -1,12 +1,14 @@
-import type { CaseStudy, JourneyStage, Principle } from "./types";
+import type { CaseStudy, Chapter, PerfGroup, SystemNode } from "./types";
 
 /**
- * Single source of truth for the site. Every figure here is taken from the CV
- * (public/NguyenSongTai-CV.pdf) — update both together.
+ * Single source of truth for the English site. Every fact and figure comes from
+ * the CV (public/NguyenSongTai-CV.pdf) — update both together. Narrative lines
+ * only frame those facts; they never add new ones.
  */
 export const profile = {
   name: "Nguyen Song Tai",
-  role: "Frontend Developer",
+  role: "Software Engineer",
+  disciplines: ["Full-stack", "Cloud", "AI"],
   years: "5+",
   location: "Ho Chi Minh City, Vietnam",
   timezone: "UTC+7",
@@ -14,207 +16,428 @@ export const profile = {
   url: "https://nguyensongtai.github.io",
   email: "tainguyen06061999@gmail.com",
   cv: "/NguyenSongTai-CV.pdf",
-  focus: ["React", "Next.js", "TypeScript", "Web Performance", "AI Integration"],
-  quote: { lead: "Every great developer starts with", accent: "a single line of code." },
-  intro:
-    "I build modern web products with React, Next.js and TypeScript, focused on user experience, scalable interface architecture and application performance.",
   links: {
     linkedin: "https://www.linkedin.com/in/tainguyen99/",
     github: "https://github.com/nguyensongtai",
+    website: "https://nguyensongtai.github.io",
     source: "https://github.com/nguyensongtai/nguyensongtai.github.io",
   },
 };
 
-export const navigation = [
-  { href: "#stage-1", label: "Journey" },
-  { href: "#projects", label: "Projects" },
-  { href: "#approach", label: "Approach" },
-  { href: "#contact", label: "Contact" },
+export const opening = {
+  kicker: "An interactive documentary",
+  title: ["Beyond", "the Code"],
+  tagline: "Every system has a story",
+  subtitle: "Building systems. Solving problems. Creating meaningful digital experiences.",
+  intro:
+    "I'm Nguyen Song Tai — a Software Engineer with 5+ years of experience building digital products, scalable platforms, and intelligent systems.",
+  start: "Start the Journey",
+  explore: "Explore My Work",
+  credits: [
+    { label: "Featuring", value: "Nguyen Song Tai" },
+    { label: "Set in", value: "Ho Chi Minh City" },
+    { label: "Running time", value: "2020 — today" },
+  ],
+  scroll: "Scroll to play",
+};
+
+/** The five chapters. Each one is a company or a direction, in order. */
+export const chapters: Chapter[] = [
+  {
+    id: "chapter-1",
+    index: "01",
+    title: "The Foundation",
+    period: "Nov 2020 — Mar 2022",
+    company: "Sutrix Solutions",
+    role: "Frontend Developer",
+    context: "Digital agency serving enterprise clients, including Nissan and Philippine Airlines",
+    message: "Every great system begins with a strong foundation.",
+    lead: "My first professional chapter was at a digital agency, building interfaces for enterprise brands. Fixed deadlines and strict reviews made quality part of the work, not a step after it.",
+    points: [
+      "Built responsive React interfaces for Nissan's e-commerce and car-configurator portals",
+      "Built the interfaces of the Philippine Airlines booking flow",
+      "Kept every interface WCAG-compliant and responsive across devices",
+      "Delivered client projects on fixed agency deadlines under strict QA, security and brand-compliance review",
+    ],
+    stack: ["React", "SCSS", "WCAG 2.1", "Responsive design"],
+  },
+  {
+    id: "chapter-2",
+    index: "02",
+    title: "Building at Scale",
+    period: "Apr 2022 — Mar 2024",
+    company: "OKXE",
+    role: "Frontend Developer",
+    context: "Motorcycle e-commerce marketplace in Vietnam",
+    message: "Building products is one thing. Building for scale is another.",
+    lead: "At OKXE the interface was the business: a marketplace where people list, search for and buy motorcycles. On high-traffic listing pages, load time shaped how people browsed.",
+    points: [
+      "Developed listing creation, search and filters, checkout and the seller dashboard in an Agile/Scrum team",
+      "Optimized high-traffic listing pages with lazy loading, image optimization and code splitting",
+      "Extracted shared logic into a reusable module library and streamlined CI/CD",
+    ],
+    stack: ["Vue.js", "Vuetify", "JavaScript"],
+    scale: "1.5M+ users · 2M+ listings",
+    figures: [
+      { value: "~30%", label: "faster page load on listing pages", attribution: "personal" },
+      { value: "~30%", label: "shorter release cycles", attribution: "outcome" },
+    ],
+    caseStudy: "okxe",
+  },
+  {
+    id: "chapter-3",
+    index: "03",
+    title: "Complexity & Architecture",
+    period: "Mar 2024 — Mar 2025",
+    company: "Ahasoft",
+    role: "Frontend Developer",
+    context: "Multi-tenant beauty-salon CRM for shops in Korea",
+    message: "Good engineering is not just about writing code. It's about designing systems that work together.",
+    lead: "A CRM that salon staff use all day. Every salon's data had to stay its own, and one component library had to serve many tenant themes without breaking any of them.",
+    points: [
+      "Built data tables, booking calendars and booking forms from the Korean product team's Figma specs",
+      "Implemented role-based permissions with full per-tenant data isolation",
+      "Maintained a shared component library across multiple tenant themes",
+    ],
+    stack: ["Vue.js 3", "TypeScript"],
+    scale: "10,000+ salons in Korea",
+    figures: [{ value: "~20%", label: "fewer UI defects", attribution: "personal" }],
+    caseStudy: "salon",
+  },
+  {
+    id: "chapter-4",
+    index: "04",
+    title: "Beyond Full-Stack",
+    period: "Apr 2025 — Present",
+    company: "MOSO",
+    role: "Software Engineer (Full-Stack)",
+    context: "PropTech real-estate marketplace in Vietnam: consumer web, video platform, admin/CRM, mobile app and AI services",
+    message: "From building interfaces to engineering entire ecosystems.",
+    lead: "MOSO is where my work stopped ending at the browser. Next to the consumer web, I built a video platform from scratch, work on the admin tools, the backend and background jobs, set up delivery pipelines and contribute to the AI assistant service.",
+    stack: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "Elasticsearch", "Python", "Google Cloud"],
+    scale: "57,000+ published listings · 170,000+ registered accounts",
+    caseStudy: "moso",
+  },
+  {
+    id: "chapter-5",
+    index: "05",
+    title: "The Next Frontier",
+    period: "What comes next",
+    message: "The journey doesn't end here.",
+    lead: "These are directions, not achievements. Some grow out of work I already do at MOSO; the rest is where I'm deliberately heading.",
+  },
 ];
 
-/**
- * The five stops of the journey. Every fact comes from the CV; the narrative
- * lines only frame them.
- */
-export const journey: JourneyStage[] = [
-  {
-    id: "stage-1",
-    index: "01",
-    era: "2017 — 2020",
-    title: "The first lines of code",
-    place: "University of Science, VNU-HCM · College Diploma in Information Technology",
-    lead: "It started in a small room at night: a screen, a text editor and the first page that rendered.",
-    points: [
-      "Studied Information Technology at the University of Science, VNU-HCM",
-      "Got into programming through building web interfaces",
-      "Built my foundations in HTML, CSS and JavaScript",
-    ],
-    tags: ["HTML", "CSS", "JavaScript"],
+/** Chapter 04 in depth: the parts of MOSO and what I did in each. */
+export const moso = {
+  ecosystem: {
+    label: "The ecosystem",
+    title: "One platform, many surfaces.",
+    intro: "Select a part of the system to see what I built there, and how big my role was.",
+    note: "A simplified view drawn from my CV, not an internal architecture diagram.",
+    tiers: { product: "Products", service: "Services", platform: "Platform & delivery" },
+    levels: { lead: "Main role", core: "Hands-on", contrib: "Contributor" },
+    nodes: [
+      {
+        id: "web",
+        tier: "product",
+        name: "moso.vn",
+        kind: "Consumer web",
+        level: "lead",
+        role: "Largest contributor · ~50% of commits",
+        points: [
+          "Authentication: phone OTP, JWT middleware, token refresh and Google One Tap",
+          "The sale and rent listing flow",
+          "Search with map marker clustering",
+          "Listing detail and project pages, agent profiles",
+          "Worked on the site redesign launched in October 2026",
+          "Technical SEO: JSON-LD, dynamic and split sitemaps, slug URLs with permanent redirects, correct 404 status with streaming SSR, IndexNow, llms.txt",
+          "Weekly SEO and Core Web Vitals checks in GitHub Actions",
+        ],
+        stack: ["Next.js 15", "Mantine", "Tailwind CSS", "Zustand", "next-intl"],
+      },
+      {
+        id: "video",
+        tier: "product",
+        name: "video.moso.vn",
+        kind: "Video platform",
+        level: "lead",
+        role: "Main developer · built from scratch",
+        points: [
+          "Video feed with server-side filters",
+          "HLS watch page",
+          "Vertical Shorts feed",
+          "Comments, and channels you can follow",
+          "Creator studio with direct upload to storage",
+        ],
+        stack: ["Next.js 16", "React 19", "TanStack Query", "shadcn/ui", "hls.js"],
+      },
+      {
+        id: "admin",
+        tier: "product",
+        name: "Admin & CRM",
+        kind: "Internal tools",
+        level: "lead",
+        role: "Top contributor · ~37% of commits",
+        points: [
+          "Listing moderation",
+          "Telesales task workflow",
+          "Analytics dashboards",
+          "HR and permission screens",
+          "Moved list pages onto one shared table pattern, which fixed dark mode on 77 pages",
+        ],
+        stack: [],
+      },
+      {
+        id: "mobile",
+        tier: "product",
+        name: "Mobile app",
+        kind: "React Native · Zalo Mini App",
+        level: "contrib",
+        role: "Contributor",
+        points: ["Shared listing flow across the app and the Zalo Mini App", "Over-the-air (OTA) releases"],
+        stack: ["React Native", "Zalo Mini App"],
+      },
+      {
+        id: "backend",
+        tier: "service",
+        name: "Backend API",
+        kind: "Node.js services",
+        level: "core",
+        role: "Hands-on: features and fixes",
+        points: [
+          "The video backend",
+          "The listing fee cycle",
+          "Server-side duplicate-address check",
+          "Fixes for data exposed to anonymous API reads",
+          "Slack error alerts",
+        ],
+        stack: ["Node.js", "MongoDB", "Elasticsearch"],
+      },
+      {
+        id: "ai",
+        tier: "service",
+        name: "AI assistant",
+        kind: "LangGraph service",
+        level: "contrib",
+        role: "Contributor",
+        points: [
+          "Helm CI/CD with rollback",
+          "A switch between OpenAI and Anthropic as the model provider",
+          "Tool-level guards on what the assistant can do",
+          "Test cases built from user feedback",
+          "Earlier AI work at MOSO: a streaming property-finder chat, RAG search with source-backed results, and an MCP server",
+        ],
+        stack: ["Python", "FastAPI", "LangGraph", "OpenAI API", "Anthropic API", "MCP"],
+      },
+      {
+        id: "jobs",
+        tier: "platform",
+        name: "Image jobs",
+        kind: "Background processing",
+        level: "core",
+        role: "Hands-on",
+        points: ["Background jobs that pre-generate AVIF and WebP images, so pages never wait on image processing"],
+        stack: ["Cloud Run", "AVIF", "WebP"],
+      },
+      {
+        id: "delivery",
+        tier: "platform",
+        name: "CI & deployment",
+        kind: "Delivery pipeline",
+        level: "core",
+        role: "Set up for new projects",
+        points: [
+          "CI on every pull request: lint, typecheck and build",
+          "Docker and Google Cloud Build deployment for new projects",
+        ],
+        stack: ["Docker", "Google Cloud Build", "GitHub Actions"],
+      },
+    ] satisfies SystemNode[] as SystemNode[],
   },
-  {
-    id: "stage-2",
-    index: "02",
-    era: "2020 — 2022",
-    title: "First steps in the industry",
-    place: "Sutrix Solutions · Frontend Developer",
-    lead: "A digital agency, enterprise clients and real deadlines: where interfaces became products other people relied on.",
-    points: [
-      "Built responsive, WCAG-compliant React interfaces for Nissan e-commerce and car-configurator portals and the Philippine Airlines booking flow",
-      "Delivered client projects on fixed agency deadlines under strict QA, security and brand-compliance review",
-      "Learned to turn client requirements into features as part of a team",
+
+  performance: {
+    label: "Performance",
+    title: "Seconds that matter.",
+    intro:
+      "On a phone, speed is the first thing people feel. These are before-and-after measurements from my work on MOSO, each with where it was measured.",
+    groups: [
+      {
+        metric: "Largest Contentful Paint",
+        unit: "s",
+        max: 7,
+        good: 2.5,
+        goodLabel: "good ≤ 2.5s",
+        rows: [
+          { site: "video.moso.vn", page: "Home", before: 5.7, after: 3.4, source: "Production · Lighthouse mobile" },
+          { site: "video.moso.vn", page: "Watch", before: 6.6, after: 4.4, source: "Production · Lighthouse mobile" },
+          { site: "video.moso.vn", page: "Shorts", before: 4.2, after: 1.8, source: "Production · Lighthouse mobile" },
+          { site: "moso.vn", page: "Listing detail", before: 6.4, after: 2.0, source: "Lab" },
+        ],
+      },
+      {
+        metric: "Cumulative Layout Shift",
+        unit: "",
+        max: 0.2,
+        good: 0.1,
+        goodLabel: "good ≤ 0.1",
+        rows: [{ site: "moso.vn", page: "Project page", before: 0.11, after: 0, source: "Lab" }],
+      },
+      {
+        metric: "Initial JavaScript",
+        unit: "KB",
+        max: 600,
+        rows: [{ site: "moso.vn", page: "Sitewide, gzip", before: 554, after: 387, source: "Lab" }],
+      },
+    ] satisfies PerfGroup[] as PerfGroup[],
+    leversLabel: "Main levers",
+    levers: [
+      "LCP image priority",
+      "AVIF images",
+      "Self-hosted subset fonts",
+      "Smaller RSC payloads",
+      "Lazy loading",
+      "No video download before user action",
     ],
-    tags: ["React", "SCSS", "WCAG 2.1", "Responsive design"],
   },
-  {
-    id: "stage-3",
-    index: "03",
-    era: "2022 — 2025",
-    title: "Building real products",
-    place: "OKXE · Ahasoft",
-    lead: "Two products used every day at scale: a motorcycle marketplace with 1.5M+ users, then a multi-tenant CRM for 10,000+ salons in Korea.",
-    points: [
-      "Complex business flows: listing creation, search and filters, checkout, the seller dashboard, booking calendars and data tables",
-      "Reusable building blocks: a shared module library at OKXE and a multi-theme component library at Ahasoft",
-      "Permissions and data flow across roles, with full per-tenant data isolation",
-      "Faster, easier-to-maintain code: ~30% faster listing pages, ~30% shorter release cycles, ~20% fewer UI defects",
-    ],
-    tags: ["Vue.js", "Vuetify", "Vue.js 3", "TypeScript"],
+
+  standard: {
+    label: "Architecture",
+    title: "One frontend standard, nine production repositories.",
+    body: "I defined a frontend architecture standard (folder structure, API and i18n conventions, a testing strategy) and guided teammates in adopting it through code review.",
+    repos: 9,
+    reposLabel: "production repositories adopted it",
+    figure: "~40%",
+    figureLabel: "less onboarding time for new developers",
   },
-  {
-    id: "stage-4",
-    index: "04",
-    era: "2025 — now",
-    title: "Modern frontend engineering",
-    place: "MOSO · Software Engineer (Frontend)",
-    lead: "Leading frontend delivery of moso.vn, a PropTech marketplace with 24,000+ active listings: architecture, performance, SEO and AI features in production.",
-    points: [
-      "React, Next.js 15 and TypeScript, with React Server Components and streaming SSR",
-      "Component-driven development under one architecture standard, adopted by 9 production repositories",
-      "Technical SEO and Core Web Vitals: ~40% lower mobile LCP, Lighthouse performance 40 → 70",
-      "Bundle and loading work for mobile: code splitting, image and font loading, CDN caching",
-      "AI where it helps users: streaming chat, source-backed RAG search, a LangGraph agent with an MCP server",
-    ],
-    tags: ["React", "Next.js 15", "TypeScript", "Mantine", "Tailwind CSS", "Core Web Vitals", "JSON-LD", "LangGraph", "MCP"],
-  },
-  {
-    id: "stage-5",
-    index: "05",
-    era: "Next",
-    title: "Beyond the horizon",
-    place: "How I work, and where I'm heading",
-    lead: "From the top of the road the whole city is visible: the products, the people who use them, and the systems behind them.",
-    points: [
-      "Start from the product problem, then pick the rendering, data and component strategy that fits it",
-      "Treat code quality, performance and scalability as defaults, not clean-up work",
-      "Growing toward full-stack engineering: already hands-on with Node.js, Fastify, MongoDB and Elasticsearch behind moso.vn",
-    ],
-    tags: ["Node.js", "Fastify", "MongoDB", "Elasticsearch", "Docker"],
-  },
-];
+};
+
+export const frontier = {
+  practiceLabel: "Already in practice",
+  practiceNote: "Work I do today, as described above",
+  practice: [
+    { area: "Full-stack product work", evidence: "Next.js and React in front; Node.js, MongoDB and Elasticsearch behind" },
+    { area: "Cloud delivery", evidence: "Docker, Google Cloud Build and Cloud Run Jobs; CI on every pull request" },
+    { area: "AI services", evidence: "Contributor to a LangGraph assistant service in Python and FastAPI" },
+    { area: "Performance & SEO", evidence: "Core Web Vitals measured in Lighthouse and checked weekly in CI" },
+  ],
+  directionLabel: "Exploring next",
+  directionNote: "Directions I'm growing into, not experience I'm claiming",
+  directions: [
+    { title: "AI Engineering", note: "AI features built like any other product surface: guarded, tested, with fallbacks" },
+    { title: "LLM & RAG", note: "Retrieval that shows its sources, so every answer can be checked" },
+    { title: "Agentic AI", note: "Agents that use tools safely, within clear limits" },
+    { title: "System Architecture", note: "How products, services and data fit together beyond one codebase" },
+    { title: "Cloud Infrastructure", note: "Past deployment: scaling, observability and cost" },
+    { title: "Scalable Digital Products", note: "Products that stay fast and maintainable as they grow" },
+  ],
+  toolkitLabel: "Toolkit",
+  toolkitNote: "What I work with today. No percentage bars.",
+  toolkit: [
+    { group: "Frontend", items: ["React", "Next.js 15/16", "TypeScript", "JavaScript (ES6+)", "Vue.js 3", "Nuxt.js", "HTML5", "CSS3"] },
+    { group: "UI & styling", items: ["Tailwind CSS", "Mantine", "shadcn/ui", "SCSS", "Storybook", "Figma"] },
+    { group: "State & data", items: ["TanStack Query", "Zustand", "Redux Toolkit", "Pinia", "REST API"] },
+    { group: "Performance & SEO", items: ["Core Web Vitals", "Lighthouse", "Code splitting", "Image & font optimization", "JSON-LD"] },
+    { group: "Backend", items: ["Node.js", "MongoDB", "Elasticsearch", "Redis", "Python", "FastAPI", "LangGraph"] },
+    { group: "AI", items: ["OpenAI API", "Anthropic API", "MCP", "Claude Code"] },
+    { group: "DevOps", items: ["Docker", "Google Cloud Build", "Cloud Run", "GitHub Actions", "Cloudflare", "Helm (basic)"] },
+    { group: "Also", items: ["React Native", "Zalo Mini App", "hls.js", "WCAG 2.1", "RBAC", "Agile/Scrum"] },
+  ],
+};
+
+export const ending = {
+  title: "Let's build something",
+  headline: ["Every line of code builds something.", "Every idea starts somewhere."],
+  cta: "Have an interesting idea? Let's build it together.",
+  write: "Write to me",
+  credits: "Credits",
+};
 
 export const caseStudies: CaseStudy[] = [
   {
     id: "moso",
     index: "03",
-    title: "MOSO.vn",
-    kicker: "PropTech platform",
+    title: "MOSO",
+    kicker: "PropTech platform · Vietnam",
     company: "MOSO",
-    role: "Software Engineer (Frontend)",
+    role: "Software Engineer (Full-Stack)",
     period: "Apr 2025 — Present",
     url: "https://moso.vn",
-    stack: ["Next.js 15", "React", "TypeScript", "Mantine", "Tailwind CSS"],
+    stack: ["Next.js 15", "Next.js 16", "React 19", "TypeScript", "Mantine", "Tailwind CSS", "Node.js", "MongoDB"],
     summary:
-      "I lead frontend delivery for a real-estate marketplace: property search, listing posting, the agent directory, map-based project discovery, the admin/CRM console and AI-powered property discovery.",
+      "A real-estate marketplace with a consumer web, a video platform, admin/CRM tools, a mobile app and AI services. I'm the largest contributor to moso.vn, built video.moso.vn from scratch, and work across the backend and the delivery pipeline.",
     challenge:
-      "A content-heavy marketplace has to load fast on mobile, make every listing and project page indexable, and stay maintainable while the product keeps adding surfaces such as admin/CRM tools, mobile clients and AI services.",
+      "A content-heavy marketplace has to load fast on phones, make every listing and project page indexable, and stay maintainable while new surfaces keep arriving: video, admin tools, mobile clients and AI services.",
     decisions: [
       {
-        title: "Treat performance as a rendering problem",
-        body: "I tuned streaming SSR and hydration, split code by route, reworked image and font loading, and moved cacheable responses to the CDN. Lab scores became targets we track, not a one-off audit.",
+        title: "Treat speed as a loading-order problem",
+        body: "The LCP image gets priority and ships as AVIF, fonts are self-hosted and subset, RSC payloads are smaller, non-critical UI lazy-loads, and no video downloads before the user asks for it.",
       },
       {
-        title: "Build SEO into the page model",
-        body: "JSON-LD, dynamic sitemaps, metadata and Open Graph are generated for every listing and project page, so new pages are indexable by default.",
+        title: "Make every page indexable by default",
+        body: "JSON-LD, dynamic and split sitemaps, slug URLs with permanent redirects, a correct 404 status with streaming SSR, IndexNow and llms.txt, with weekly SEO and Core Web Vitals checks in GitHub Actions.",
       },
       {
-        title: "One architecture standard across nine repos",
-        body: "Folder structure, API and i18n conventions and a testing strategy, backed by codegen and prompt tooling that scaffolds standard-compliant modules. I guided adoption through code reviews.",
+        title: "One table pattern for the admin",
+        body: "Moving list pages onto one shared table pattern means a fix lands everywhere at once: dark mode was fixed on 77 pages.",
       },
       {
-        title: "Model permissions, not buttons",
-        body: "I designed multi-tenant RBAC across UI and backend for admin/CRM modules (transaction verification, telesales, HR and analytics), so access rules live in one place.",
+        title: "Do heavy work before the request",
+        body: "Background jobs on Cloud Run Jobs pre-generate AVIF and WebP images, so pages don't wait on image processing.",
       },
     ],
     owned: [
-      "Frontend delivery of search, listing posting, the agent directory and map-based project pages",
-      "Performance work on streaming SSR, hydration, code splitting, image/font loading and CDN caching",
-      "Technical SEO foundation: JSON-LD, dynamic sitemaps, metadata, Open Graph",
-      "The frontend architecture standard, plus codegen and prompt tooling",
-      "Multi-tenant RBAC design across UI and backend",
-      "AI property-finder chat, RAG search, and the LangGraph agent service with an MCP server",
+      "moso.vn: auth, the listing flow, map search, listing detail and project pages, agent profiles",
+      "video.moso.vn from scratch: feed, HLS watch page, Shorts, comments, channels, creator studio",
+      "Performance and technical SEO across both sites",
+      "Admin/CRM screens and the shared table pattern",
+      "Backend features and fixes; image jobs on Cloud Run Jobs",
+      "CI and Docker + Google Cloud Build deployment for new projects",
     ],
     teamContext: [
-      "Delivered together with Product, Design and Backend.",
-      "Platform scale (24,000+ active listings, 26,000+ users) is a company outcome; the frontend work above supports it.",
-      "Organic growth was measured in the six months after the SEO foundation shipped.",
+      "moso.vn web: largest contributor (~50% of commits). Admin/CRM: top contributor (~37% of commits).",
+      "AI assistant service and mobile app: contributor.",
+      "Platform scale (57,000+ published listings, 170,000+ registered accounts) is a company outcome.",
     ],
     metrics: [
       {
-        value: "~40%",
-        label: "lower mobile LCP",
-        context: "From streaming SSR, hydration, code splitting, image/font loading and CDN caching.",
+        value: "6.4s → 2.0s",
+        label: "listing detail LCP",
+        context: "moso.vn, lab measurement.",
         attribution: "personal",
       },
       {
-        value: "40 → 70",
-        label: "Lighthouse performance (+75%)",
-        context: "Lab score, which we track as an ongoing target.",
+        value: "4.2s → 1.8s",
+        label: "Shorts LCP",
+        context: "video.moso.vn, production, Lighthouse mobile.",
         attribution: "personal",
       },
       {
-        value: "~30%",
-        label: "organic traffic growth",
-        context: "Within six months of the technical SEO foundation.",
-        attribution: "outcome",
-      },
-      {
-        value: "~40%",
-        label: "faster developer onboarding",
-        context: "Architecture standard adopted by 9 production repositories. Codegen also cut new-module setup by ~50%.",
-        attribution: "outcome",
-      },
-      {
-        value: "24,000+",
-        label: "active listings · 26,000+ users",
-        context: "Platform scale. A team outcome.",
+        value: "57,000+",
+        label: "published listings · 170,000+ accounts",
+        context: "Platform scale. A company outcome.",
         attribution: "team",
       },
     ],
     details: [
       {
-        title: "Rendering & performance",
+        title: "Performance levers",
         items: [
-          "Streaming SSR so the page shell paints before data-heavy sections resolve",
-          "Hydration tuning to cut main-thread work on mobile",
-          "Route-level code splitting and lazy loading of non-critical UI",
-          "Image and font loading strategy for listing-heavy pages",
-          "CDN caching for cacheable responses",
+          "LCP image priority and AVIF",
+          "Self-hosted, subset fonts",
+          "Smaller React Server Component payloads",
+          "Lazy loading of non-critical UI",
+          "No video download before user action",
         ],
       },
       {
         title: "Technical SEO",
         items: [
-          "JSON-LD structured data on listing and project pages",
-          "Dynamic sitemaps that track the live listing inventory",
-          "Per-page metadata and Open Graph for sharing",
-        ],
-      },
-      {
-        title: "Architecture & tooling",
-        items: [
-          "Shared conventions for folder structure, API layer, i18n and testing",
-          "Codegen and prompt tooling that generates standard-compliant modules (~50% faster setup)",
-          "Adoption guided through code review across 9 production repositories",
+          "JSON-LD on listing and project pages",
+          "Dynamic and split sitemaps",
+          "Slug URLs with permanent redirects",
+          "Correct 404 status with streaming SSR",
+          "IndexNow and llms.txt",
         ],
       },
     ],
@@ -252,9 +475,7 @@ export const caseStudies: CaseStudy[] = [
       "Role-based permissions with per-tenant data isolation",
       "Maintenance of the shared, multi-theme component library",
     ],
-    teamContext: [
-      "Specs came from the Korean product team; 10,000+ salons reflects product scale.",
-    ],
+    teamContext: ["Specs came from the Korean product team; 10,000+ salons reflects product scale."],
     metrics: [
       {
         value: "~20%",
@@ -344,192 +565,44 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const principles: Principle[] = [
-  {
-    id: "architecture",
-    title: "Frontend architecture & reusable design systems",
-    statement: "I treat conventions as a product for the other engineers who use them.",
-    practice: [
-      "Defined the architecture standard (structure, API and i18n conventions, testing strategy) adopted by 9 production repos",
-      "Built codegen and prompt tooling that generates compliant modules, cutting setup time by ~50%",
-      "Maintained a multi-theme component library that reduced UI defects by ~20%",
-    ],
-    snippet: {
-      label: "module layout · illustrative",
-      code: `src/modules/listing/
-├─ api/          typed request layer
-├─ components/   presentational UI
-├─ hooks/        data + view state
-├─ i18n/         vi.json · en.json
-├─ schema.ts     single source of types
-└─ listing.test.ts`,
-    },
-  },
-  {
-    id: "performance",
-    title: "Performance engineering & Core Web Vitals",
-    statement: "Measure first, then move the bottleneck. Never optimize from guesses.",
-    practice: [
-      "Cut mobile LCP by ~40% on moso.vn and raised Lighthouse performance from 40 to 70",
-      "Reduced page load time by ~30% on OKXE's high-traffic listing pages",
-      "Use lab scores as targets to keep improving, not a finish line",
-    ],
-    snippet: {
-      label: "streaming the slow part · pattern",
-      code: `export default function Page({ query }) {
-  return (
-    <Shell>                       {/* paints first */}
-      <Suspense fallback={<ResultsSkeleton />}>
-        <Results query={query} /> {/* streams in */}
-      </Suspense>
-    </Shell>
-  );
-}`,
-    },
-  },
-  {
-    id: "seo",
-    title: "Technical SEO, SSR & rendering strategies",
-    statement: "On a marketplace, every listing is a landing page.",
-    practice: [
-      "Built JSON-LD, dynamic sitemaps, metadata and Open Graph across all listing and project pages",
-      "Grew organic traffic by ~30% within six months",
-      "Choose SSR, streaming or static rendering per page based on its content",
-    ],
-    snippet: {
-      label: "structured data · pattern",
-      code: `const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateListing",
-  name: listing.title,
-  url: canonicalUrl(listing),
-  datePosted: listing.publishedAt,
-};`,
-    },
-  },
-  {
-    id: "workflows",
-    title: "Complex product workflows & multi-tenant interfaces",
-    statement: "Model the permission, not the button.",
-    practice: [
-      "Designed multi-tenant RBAC across UI and backend for MOSO's admin/CRM modules",
-      "Built role-based permissions with full per-tenant isolation for a 10,000+ salon CRM",
-      "Built booking calendars, dense data tables and multi-step forms",
-    ],
-    snippet: {
-      label: "one rule, enforced everywhere · pattern",
-      code: `can(user, "transaction:verify", { tenantId })
-  ? <VerifyButton />
-  : <RequestAccessHint />;`,
-    },
-  },
-  {
-    id: "ai",
-    title: "AI integration, RAG search & streaming experiences",
-    statement: "I ship AI features with the same rigor as any other product surface.",
-    practice: [
-      "Built a streaming AI property-finder chat with clear in-progress states",
-      "Built RAG search that shows its sources, so every answer can be checked",
-      "Built the LangGraph agent service and an MCP server behind them",
-    ],
-    snippet: {
-      label: "rendering a stream · pattern",
-      code: `for await (const chunk of stream) {
-  if (chunk.type === "token") append(chunk.text);
-  if (chunk.type === "source") addSource(chunk.ref);
-}`,
-    },
-  },
-  {
-    id: "delivery",
-    title: "Cross-functional delivery & code quality",
-    statement: "Good frontend work starts in the requirements conversation, before any code.",
-    practice: [
-      "Work with Product, Design and Backend from requirements to release",
-      "Guide teammates through code review instead of only documenting rules",
-      "Delivered agency projects on fixed deadlines under strict QA, security and brand review",
-    ],
-    snippet: {
-      label: "review checklist · illustrative",
-      code: `[ ] follows the module standard
-[ ] loading · empty · error states
-[ ] keyboard + screen-reader pass
-[ ] no new layout shift (CLS)
-[ ] permissions checked server-side`,
-    },
-  },
-];
-
-export const ai = {
-  title: "AI features, engineered like any other product surface",
-  intro:
-    "At MOSO I built AI property discovery end to end: the streaming chat interface, RAG search that shows its sources, and the LangGraph agent service behind both, with an MCP server that exposes its tools.",
-  pillars: [
-    {
-      id: "chat",
-      label: "Streaming property-finder chat",
-      body: "Answers stream in as they are generated, with clear in-progress, partial and error states. Users see progress right away instead of watching a spinner.",
-    },
-    {
-      id: "rag",
-      label: "Source-backed RAG search",
-      body: "Results are grounded in retrieved listings and shown with their sources, so users can check an answer and open the listing directly.",
-    },
-    {
-      id: "agent",
-      label: "LangGraph agent + MCP server",
-      body: "A LangGraph agent service orchestrates the tools (property search, geo lookup, knowledge). An MCP server exposes those tools to other clients through one standard interface.",
-    },
-  ],
-};
-
-export const toolkit: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["React", "Next.js 15", "React Server Components", "TypeScript", "JavaScript (ES6+)", "Vue.js 3", "Nuxt.js", "HTML5", "CSS3"] },
-  { group: "UI & styling", items: ["Tailwind CSS", "Mantine", "SCSS", "Storybook", "Design systems", "Figma"] },
-  { group: "State & data", items: ["Zustand", "Redux Toolkit", "Pinia", "REST API"] },
-  { group: "Performance & SEO", items: ["Core Web Vitals", "Lighthouse", "Code splitting", "SSR", "JSON-LD"] },
-  { group: "AI", items: ["OpenAI API", "Anthropic API", "MCP", "LangGraph"] },
-  { group: "Backend & DevOps", items: ["Node.js", "Fastify", "MongoDB", "Elasticsearch", "Docker", "GitHub Actions"] },
-];
-
 /** Page metadata, per language. */
 export const meta = {
   lang: "en",
   ogLocale: "en_US",
-  title: "Nguyen Song Tai — Frontend Developer",
+  title: "Beyond the Code — Nguyen Song Tai, Software Engineer",
   description:
-    "Frontend Developer in Ho Chi Minh City with 5+ years building React, Next.js and TypeScript products. An interactive journey from the first line of code to frontend architecture, Core Web Vitals, technical SEO and AI features.",
+    "An interactive documentary portfolio. Nguyen Song Tai, a Software Engineer in Ho Chi Minh City with 5+ years building web products: from frontend at Sutrix, OKXE and Ahasoft to full-stack, cloud and AI work at MOSO.",
 };
 
 /** Interface copy (labels, buttons, headings) that is not portfolio content. */
 export const ui = {
   skip: "Skip to content",
   header: {
-    brandRole: "Frontend",
     primaryNav: "Primary",
-    mobileNav: "Mobile",
-    menu: "Site menu",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
+    chapters: "Chapters",
+    chapterIndex: "Chapter index",
     downloadCv: "Download CV",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
     language: "Tiếng Việt",
     languageShort: "VI",
   },
-  rail: { label: "Journey", start: "Start", contact: "Contact" },
-  hero: {
-    eyebrow: "The journey of a developer",
-    explore: "Explore the journey",
-    projects: "View projects",
-    downloadCv: "Download CV",
-    experience: "Experience",
-    years: "years · frontend",
-    focus: "Focus",
-    scroll: "Scroll to begin",
+  parts: { opening: "Opening", ending: "Ending", chapter: "Chapter" },
+  rail: { label: "Chapters" },
+  chapter: {
+    company: "Company",
+    role: "Role",
+    period: "Period",
+    about: "About",
+    stack: "Stack",
+    scale: "Scale",
+    scaleNote: "Product scale, a team outcome",
+    did: "What I did",
+    caseFile: "Case file",
+    open: "Open",
+    close: "Close",
+    caseNote: "Interactive recreation with sample data, not a production screenshot",
   },
-  stage: { stop: "Stop", technologies: "Technologies" },
-  previewNote: "Project stop · interactive recreation with sample data, not a production screenshot",
   caseStudy: {
     role: "Role",
     period: "Period",
@@ -544,32 +617,24 @@ export const ui = {
     details: "Technical details",
   },
   attribution: { personal: "My work", outcome: "Outcome of my work", team: "Product / team scale" },
-  ai: { label: "AI engineering" },
-  approach: {
-    label: "Engineering approach",
-    title: "How I think about frontend work.",
-    intro:
-      "Six areas I'm consistently trusted with, each backed by work I've shipped. Select one to see what it looks like in practice.",
-    inPractice: "In practice",
-    toolkit: "Toolkit",
-    toolkitNote: "What I use in production. No percentage bars.",
-  },
-  contact: {
-    eyebrow: "End of the road",
-    label: "Contact",
-    lead: "Let's build something that",
-    accent: "performs.",
-    body: "I'm open to new opportunities. The fastest way to reach me is email. My CV has the full details.",
+  ecosystem: { stack: "Stack", myRole: "My role", select: "Parts of the MOSO platform" },
+  performance: { before: "Before", after: "After" },
+  ending: {
+    email: "Email",
+    linkedin: "LinkedIn",
+    github: "GitHub",
+    website: "Website",
     copy: "Copy email",
     copied: "Copied",
     downloadCv: "Download CV",
     portrait: "Portrait of Nguyen Song Tai",
+    caption: "Nguyen Song Tai · Ho Chi Minh City",
   },
   footer: {
-    thanks: "Thanks for reading",
-    built: "Designed and built by me with Next.js, TypeScript, Tailwind CSS and Motion.",
+    thanks: "Thanks for watching",
+    built: "Designed and built by me with Next.js, TypeScript, Tailwind CSS, three.js and Motion.",
     source: "View source",
     dateLocale: "en-US",
   },
-  canvas: { loading: "Loading the journey", next: "Next" },
+  canvas: { loading: "Loading the film", next: "Next" },
 };

@@ -45,7 +45,7 @@ export function RevealWords({ text, className }: { text: string; className?: str
       transition={{ staggerChildren: 0.045 }}
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
+        <span key={`${word}-${i}`} className="word-mask inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
           <m.span
             data-reveal
             className="inline-block"

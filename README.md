@@ -1,7 +1,8 @@
 # nguyensongtai.github.io
 
-Personal portfolio of Nguyen Song Tai, Senior Frontend Engineer.
-Next.js (App Router, static export) · React · TypeScript · Tailwind CSS · Motion.
+Personal portfolio of Nguyen Song Tai, Software Engineer: "Beyond the Code", an interactive
+documentary in an opening, five chapters and an ending.
+Next.js (App Router, static export) · React · TypeScript · Tailwind CSS · three.js · Motion.
 
 ## Develop
 
@@ -22,27 +23,34 @@ entries, and `npm ci` then fails on CI.
 ## Languages
 
 The site is static in two languages: English at `/` (`src/content/portfolio.ts`) and Vietnamese at
-`/vi` (`src/content/vi.ts`). The Vietnamese file reuses the English figures, stacks and code
-snippets and only replaces the text, so update both together. Each language has its own root
+`/vi` (`src/content/vi.ts`). The Vietnamese file reuses the English figures and stacks and only
+replaces the text, so update both together. Each language has its own root
 layout (`src/app/(en)`, `src/app/(vi)`) for a correct `<html lang>`, metadata and hreflang links.
 Instrument Serif has no Vietnamese glyphs, so `/vi` uses Newsreader italic for the accent face.
 
 ## Updating content
 
-All copy, metrics, case studies, principles and the timeline live in
-[`src/content/portfolio.ts`](src/content/portfolio.ts). Every figure there comes from the CV in
+All copy and figures live in [`src/content/portfolio.ts`](src/content/portfolio.ts): the opening,
+the five `chapters`, chapter 04 in depth (`moso`: the ecosystem map, the performance reel and the
+architecture standard), `frontier`, `ending` and the case studies. Every fact comes from the CV in
 `public/NguyenSongTai-CV.pdf`, so update both together.
 
-- **Metrics** carry an `attribution`: `personal` (my work), `outcome` (result of my work), or `team`
-  (product / company scale). Keep that distinction honest.
-- **Screenshots**: case-study previews are interactive recreations with sample data. To show an
+- **Who a number belongs to**: figures carry an `attribution`: `personal` (my work), `outcome`
+  (result of my work) or `team` (product / company scale). Ecosystem parts carry a role `level`:
+  `lead`, `core` (hands-on) or `contrib`. Keep both honest.
+- **Performance reel**: each row is a before/after pair with where it was measured (production
+  Lighthouse or lab). The axis and the "good" threshold come from the group.
+- **Chapter 05** separates `practice` (work done today) from `directions` (where I'm heading), so a
+  direction never reads as experience.
+- **Screenshots**: case-file previews are interactive recreations with sample data. To show an
   approved product screenshot instead, put it in `public/images/` and set `image` on the case study.
 - **CV**: replace `public/NguyenSongTai-CV.pdf`. A copy also lives at `public/images/NguyenSongTai.pdf`
   so the old site's CV link keeps working.
 
 ## Performance notes
 
-- Hero copy reveals with CSS keyframes, so the first paint never waits on JavaScript.
+- The opening title is painted with the first frame (it is the LCP element); the rest of the
+  opening fades in with CSS keyframes, so nothing above the fold waits on JavaScript.
 - Motion is loaded via `LazyMotion` + `domAnimation`; all motion respects `prefers-reduced-motion`.
 - Only Geist is preloaded. The serif accent is italic-only and not preloaded, and labels use the
   system monospace stack. Removing Geist Mono took median mobile LCP from ~2.7s to ~2.4s
@@ -51,21 +59,30 @@ All copy, metrics, case studies, principles and the timeline live in
 - Geist uses `display: "optional"`: on a slow first visit the fallback face stays rather than
   swapping late, which keeps LCP stable.
 
-## 3D journey
+## The film
 
-The page is a road: the hero at the start, five career stops, then contact at the summit.
+The page is one road filmed in seven shots: the opening, five chapters, then the ending at the
+summit. Each chapter is a full-screen title card over the scene, then the story on solid ground
+below it (`src/components/film/`), the way a documentary cuts from footage to interview.
+
+- `Opening.tsx`, `Chapter.tsx`, `Ending.tsx`: the title cards and the chapter facts and story.
+- `Ecosystem.tsx`: chapter 04's architecture map; selecting a part shows what I did and my role.
+- `PerformanceReel.tsx`: before → after on one time axis per metric; bars shrink as figures count down.
+- `Standard.tsx`, `Frontier.tsx`, `CaseFile.tsx`: the architecture standard, chapter 05, and the
+  expandable case studies (native `<details>`, so the content is in the HTML).
+- The header's "Chapters" index and the rail on the right jump to any chapter.
+
 `src/components/journey/` holds the scene (vanilla three.js, no models or texture files):
 
 - `path.ts`: the road as a function of depth, the stop positions, terrain height.
 - `landscape.ts`: terrain, road, street lamps, milestone lights, clouds, the city on the horizon.
-- `stages.ts` + `character.ts`: one diorama per stop, with the same figure in a more grown-up
+- `stages.ts` + `character.ts`: one diorama per chapter, with the same figure in a more grown-up
   outfit at each one. `textures.ts` draws every screen and window on a canvas at runtime.
 - `sky.ts`: time of day carries the story, from night in the first room to sunrise at the summit.
 - `world.ts`: camera shots per section, render-on-demand loop, adaptive resolution.
 - `JourneyCanvas.tsx`: loads three.js when the page is idle and maps scroll to the camera; an
-  inline SVG illustration stands in before it loads and when WebGL is unavailable.
-
-Stop content lives in `journey` in `src/content/portfolio.ts`; every fact comes from the CV.
+  inline SVG illustration stands in before it loads and when WebGL is unavailable. Static grain
+  and a vignette sit over the scene only, never over the copy.
 
 Performance notes for the scene:
 
@@ -75,9 +92,11 @@ Performance notes for the scene:
 - Frames are drawn only while the camera or pointer moves (plus light ambient animation on
   desktop). Phones render at most 1.25× pixel ratio with lighter terrain and no ambient frames.
   Reduced motion snaps the camera and draws nothing while idle.
-- Long copy sits in `.glass` panels, so readability never depends on the scene behind it.
+- Long copy sits on solid ground below each title card, so readability never depends on the scene.
 - Dark is the default theme; the toggle stores the choice in `localStorage` and the scene
   re-lights live (light mode shifts the story toward morning).
+- Animated figures (the reel, the repositories) show their final state without JavaScript or with
+  reduced motion; the animation only runs when it was armed in the browser.
 - The footer signature is SVG outlines generated from Great Vibes (SIL OFL 1.1), stored in
   `src/components/layout/signature-data.ts`. CSS draws it stroke by stroke, so no signature
   font is downloaded. It stays fully visible without JavaScript or with reduced motion.

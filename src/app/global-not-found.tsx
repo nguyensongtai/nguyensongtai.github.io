@@ -35,16 +35,16 @@ export default function GlobalNotFound() {
           id="main"
           className="shell flex min-h-dvh flex-col justify-center py-24"
         >
-          <p className="eyebrow text-muted">404 · page not found</p>
+          <p className="eyebrow text-muted">404 · scene not found</p>
           <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[0.95] font-semibold tracking-[-0.05em]">
-            This route didn&apos;t{" "}
+            This scene didn&apos;t make{" "}
             <span className="font-serif font-normal text-accent italic">
-              render.
+              the final cut.
             </span>
           </h1>
           <div className="mt-10">
             <ButtonLink href="/" icon={<ArrowRight />}>
-              Back to the portfolio
+              Back to the opening
             </ButtonLink>
           </div>
         </main>

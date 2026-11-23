@@ -1,4 +1,4 @@
-/** Who a number belongs to — lets case studies separate personal work from team outcomes. */
+/** Who a number belongs to — lets the page separate personal work from team outcomes. */
 export type Attribution = "personal" | "outcome" | "team";
 
 export interface Metric {
@@ -42,21 +42,62 @@ export interface CaseStudy {
   image?: { src: string; alt: string; width: number; height: number };
 }
 
-export interface Principle {
-  id: string;
-  title: string;
-  statement: string;
-  practice: string[];
-  snippet: { label: string; code: string };
+/** A large number set inside a chapter, with who it belongs to. */
+export interface Figure {
+  value: string;
+  label: string;
+  attribution: Attribution;
 }
 
-export interface JourneyStage {
+/** One chapter of the film: a title card over the scene, then the story on solid ground. */
+export interface Chapter {
   id: string;
   index: string;
-  era: string;
   title: string;
-  place: string;
+  period: string;
+  company?: string;
+  role?: string;
+  /** What the company or product is, from the CV. */
+  context?: string;
+  /** The line on the title card. */
+  message: string;
   lead: string;
+  points?: string[];
+  stack?: string[];
+  /** Product or company scale. Always shown as a team outcome. */
+  scale?: string;
+  figures?: Figure[];
+  caseStudy?: string;
+}
+
+/** How much of a part of MOSO was mine, as the CV states it. */
+export type RoleLevel = "lead" | "core" | "contrib";
+
+export interface SystemNode {
+  id: string;
+  tier: "product" | "service" | "platform";
+  name: string;
+  kind: string;
+  level: RoleLevel;
+  role: string;
   points: string[];
-  tags: string[];
+  stack: string[];
+}
+
+export interface PerfRow {
+  site: string;
+  page: string;
+  before: number;
+  after: number;
+  source: string;
+}
+
+export interface PerfGroup {
+  metric: string;
+  unit: "s" | "KB" | "";
+  max: number;
+  /** Google's "good" threshold, drawn on the axis. */
+  good?: number;
+  goodLabel?: string;
+  rows: PerfRow[];
 }

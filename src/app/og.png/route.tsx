@@ -16,24 +16,24 @@ export function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a1128",
-          color: "#eef1f7",
-          padding: "72px 80px",
+          background: "linear-gradient(180deg, #0a0c12 0%, #141826 55%, #3a2a1a 100%)",
+          color: "#f3f1ec",
+          padding: "64px 80px",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 4, color: "#878ea1" }}>
-          <span>NGUYEN SONG TAI</span>
-          <span>HO CHI MINH CITY · UTC+7</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 5, color: "#8f939f" }}>
+          <span>AN INTERACTIVE DOCUMENTARY</span>
+          <span>HO CHI MINH CITY</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 80, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>“Every great developer starts</div>
-          <div style={{ display: "flex", fontSize: 80, fontWeight: 700, letterSpacing: -3, lineHeight: 1.08 }}>
-            with&nbsp;<span style={{ color: "#7b93ff" }}>a single line of code.”</span>
-          </div>
+          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -7, lineHeight: 0.86 }}>BEYOND</div>
+          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -7, lineHeight: 0.92, color: "#f0b464" }}>THE CODE</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26 }}>
-          <span>{profile.role} · 5+ years</span>
-          <span style={{ color: "#878ea1" }}>React · Next.js · TypeScript · Performance · AI</span>
+          <span>{profile.name}</span>
+          <span style={{ color: "#c9cbd2" }}>
+            {profile.role} · {profile.disciplines.join(" · ")} · {profile.years} years
+          </span>
         </div>
       </div>
     ),

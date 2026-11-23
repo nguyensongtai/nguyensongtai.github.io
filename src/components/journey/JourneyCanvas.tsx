@@ -5,11 +5,11 @@ import { cn } from "@/lib/cn";
 import type { JourneyHandle, JourneyTheme } from "./world";
 
 /** Page sections, in the order the camera visits them. */
-export const JOURNEY_ANCHORS = ["hero", "stage-1", "stage-2", "stage-3", "stage-4", "stage-5", "contact"] as const;
+export const JOURNEY_ANCHORS = ["opening", "chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "ending"] as const;
 
-// Milestone years over the beacons (seen from the start), and the stack around the stage-four city.
-const BEACON_YEARS = ["2017", "2020", "2022", "2025"];
-const TAG_LABELS = ["React", "Next.js 15", "TypeScript", "SSR · SEO", "Core Web Vitals", "AI · RAG · MCP"];
+// Chapter years over the beacons (seen from the opening), and the parts of MOSO around the chapter-four city.
+const BEACON_YEARS = ["2020", "2022", "2024", "2025"];
+const TAG_LABELS = ["moso.vn", "video.moso.vn", "Admin · CRM", "Node.js API", "Cloud Run", "AI assistant"];
 
 /**
  * Scroll position → camera progress. Each section holds its shot while you
@@ -114,6 +114,9 @@ export function JourneyCanvas({ labels }: { labels: { loading: string; next: str
           state === "ready" ? "opacity-100" : "opacity-0",
         )}
       />
+      {/* film texture over the scene only; the copy above it stays crisp */}
+      <div className="film-vignette absolute inset-0" />
+      <div className="film-grain absolute inset-0" />
       <div ref={labelsRef} className={cn("absolute inset-0", state === "ready" ? "" : "hidden")}>
         {beaconLabels.map((text, i) => (
           <span key={text} data-label={`beacon-${i}`} className="journey-label journey-label--year">
