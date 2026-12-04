@@ -21,10 +21,10 @@ export function setTheme(theme: Theme) {
   } catch {
     // private mode: the choice just won't persist
   }
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f7f6f2" : "#0a1128");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#f5f6f8" : "#0b0d11");
 }
 
-/** Dark (immersive 3D) ↔ light (editorial). The 3D scene listens for the change. */
+/** Dark ↔ light. The choice is stored and applied before first paint (see shell.tsx). */
 export function ThemeToggle({
   className,
   labels,

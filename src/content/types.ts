@@ -49,7 +49,7 @@ export interface Figure {
   attribution: Attribution;
 }
 
-/** One chapter of the film: a title card over the scene, then the story on solid ground. */
+/** One stretch of the career: a company (or, for the last one, a direction). */
 export interface Chapter {
   id: string;
   index: string;
@@ -59,8 +59,8 @@ export interface Chapter {
   role?: string;
   /** What the company or product is, from the CV. */
   context?: string;
-  /** The line on the title card. */
-  message: string;
+  /** First and last month, "YYYY-MM"; no end means it is the current job. */
+  span?: [start: string, end?: string];
   lead: string;
   points?: string[];
   stack?: string[];

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { LOCALE_PATH, content, type Locale } from "@/content";
+import { BRIEF_PATH, LOCALE_PATH, content, type Locale } from "@/content";
 import "./globals.css";
 
 /**
@@ -39,8 +39,26 @@ export function buildMetadata(locale: Locale): Metadata {
   };
 }
 
+/** The one-page summary has its own title, description and canonical URL in each language. */
+export function buildBriefMetadata(locale: Locale): Metadata {
+  const base = buildMetadata(locale);
+  const { brief, profile } = content[locale];
+  const title = `${brief.meta.title} · ${profile.name}`;
+  const description = brief.meta.description;
+  return {
+    title: brief.meta.title,
+    description,
+    alternates: {
+      canonical: BRIEF_PATH[locale],
+      languages: { en: BRIEF_PATH.en, vi: BRIEF_PATH.vi, "x-default": BRIEF_PATH.en },
+    },
+    openGraph: { ...base.openGraph, url: BRIEF_PATH[locale], title, description },
+    twitter: { ...base.twitter, title, description },
+  };
+}
+
 export const viewport: Viewport = {
-  themeColor: "#0a0c12",
+  themeColor: "#0b0d11",
   colorScheme: "dark",
 };
 

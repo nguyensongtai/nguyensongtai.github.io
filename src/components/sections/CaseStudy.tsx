@@ -8,40 +8,30 @@ import { ArrowUpRight } from "@/components/ui/icons";
 import { MosoPreview } from "@/components/previews/MosoPreview";
 import { OkxePreview } from "@/components/previews/OkxePreview";
 import { SalonPreview } from "@/components/previews/SalonPreview";
-import { cn } from "@/lib/cn";
 import { PreviewFrame } from "./PreviewFrame";
 
 const previews = { moso: MosoPreview, salon: SalonPreview, okxe: OkxePreview };
 
-/** `bare` drops the section rule and padding when the study sits inside its own panel. */
+/** One project in depth. It sits inside its own panel, so it has no outer rule or padding. */
 export function CaseStudy({
   study,
   labels,
   attribution,
-  bare = false,
 }: {
   study: Study;
   labels: Content["ui"]["caseStudy"];
   attribution: Content["ui"]["attribution"];
-  bare?: boolean;
 }) {
   const Preview = previews[study.preview];
   return (
-    <article id={study.id} aria-labelledby={`${study.id}-title`} className={cn(!bare && "border-t border-line py-16 lg:py-24")}>
+    <article id={study.id} aria-labelledby={`${study.id}-title`} >
       <div className="grid gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <div className="flex items-start gap-5">
-            <span aria-hidden className="font-serif text-[clamp(4.5rem,8vw,7.5rem)] leading-[0.78] text-accent italic">
-              {study.index}
-            </span>
-            <div className="pt-1">
-              <p className="eyebrow text-muted">{study.kicker}</p>
-              <h3 id={`${study.id}-title`} className="mt-2 text-[clamp(2rem,3.4vw,3.1rem)] leading-none font-semibold tracking-[-0.045em]">
-                {study.title}
-              </h3>
-            </div>
-          </div>
-          <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 text-[0.92rem]">
+          <p className="eyebrow text-muted">{study.kicker}</p>
+          <h3 id={`${study.id}-title`} className="mt-2 text-[clamp(1.8rem,3vw,2.5rem)] leading-none font-semibold tracking-[-0.04em]">
+            {study.title}
+          </h3>
+          <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-5 text-[0.92rem]">
             <div>
               <dt className="eyebrow text-muted">{labels.role}</dt>
               <dd className="mt-1">{study.role}</dd>

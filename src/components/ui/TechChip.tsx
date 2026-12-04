@@ -33,7 +33,7 @@ const MARKS: Record<string, [background: string, foreground: string, mark: strin
   "hls.js": ["#f05a28", "#fff", "▶"],
   Zustand: ["#443e38", "#fff", "Z"],
   "next-intl": ["#0f766e", "#fff", "i18n"],
-  Python: ["#3776ab", "#ffd43b", "Py"],
+  Python: ["#3776ab", "#fff", "Py"],
   FastAPI: ["#009688", "#fff", "F"],
   "OpenAI API": ["#10a37f", "#fff", "AI"],
   "Anthropic API": ["#d97757", "#fff", "A"],

@@ -1,0 +1,97 @@
+{
+  "tool": "Lighthouse 12.8.2",
+  "environment": "local",
+  "measuredAt": "2026-12-04T07:11:51.636Z",
+  "pages": [
+    {
+      "id": "video-home",
+      "site": "video.moso.vn",
+      "url": "https://video.moso.vn/",
+      "lcp": 2.8,
+      "cls": 0,
+      "tbt": 10,
+      "score": 95,
+      "runs": 3,
+      "measuredAt": "2026-12-04T07:11:51.636Z",
+      "history": [
+        {
+          "at": "2026-12-04",
+          "lcp": 2.8,
+          "score": 95
+        }
+      ]
+    },
+    {
+      "id": "video-watch",
+      "site": "video.moso.vn",
+      "url": "https://video.moso.vn/watch/quan-3-mat-tien-kinh-doanh-ngang-11m-thu-45tr-thang-chi-17-9-ty-6b123baf1a3d53bed143b31d",
+      "lcp": 3.15,
+      "cls": 0,
+      "tbt": 0,
+      "score": 93,
+      "runs": 3,
+      "measuredAt": "2026-12-04T07:11:51.636Z",
+      "history": [
+        {
+          "at": "2026-12-04",
+          "lcp": 3.15,
+          "score": 93
+        }
+      ]
+    },
+    {
+      "id": "video-shorts",
+      "site": "video.moso.vn",
+      "url": "https://video.moso.vn/shorts",
+      "lcp": 3.69,
+      "cls": 0,
+      "tbt": 19,
+      "score": 88,
+      "runs": 3,
+      "measuredAt": "2026-12-04T07:11:51.636Z",
+      "history": [
+        {
+          "at": "2026-12-04",
+          "lcp": 3.69,
+          "score": 88
+        }
+      ]
+    },
+    {
+      "id": "web-home",
+      "site": "moso.vn",
+      "url": "https://moso.vn/",
+      "lcp": 5.4,
+      "cls": 0,
+      "tbt": 20,
+      "score": 79,
+      "runs": 3,
+      "measuredAt": "2026-12-04T07:11:51.636Z",
+      "history": [
+        {
+          "at": "2026-12-04",
+          "lcp": 5.4,
+          "score": 79
+        }
+      ]
+    },
+    {
+      "id": "web-search",
+      "site": "moso.vn",
+      "url": "https://moso.vn/mua-ban-nha-dat",
+      "lcp": 4.5,
+      "cls": 0.001,
+      "tbt": 86,
+      "score": 82,
+      "runs": 3,
+      "measuredAt": "2026-12-04T07:11:51.636Z",
+      "history": [
+        {
+          "at": "2026-12-04",
+          "lcp": 4.5,
+          "score": 82
+        }
+      ]
+    }
+  ]
+}

@@ -1,82 +1,74 @@
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Contact } from "@/components/dash/Contact";
+import { Experience } from "@/components/dash/Experience";
+import { LiveCheck } from "@/components/dash/LiveCheck";
+import { Overview } from "@/components/dash/Overview";
+import { Performance } from "@/components/dash/Performance";
+import { Projects } from "@/components/dash/Projects";
+import { Roadmap } from "@/components/dash/Roadmap";
+import { Section } from "@/components/dash/Section";
+import { Sidebar } from "@/components/dash/Sidebar";
+import { Stack } from "@/components/dash/Stack";
+import { Standard } from "@/components/dash/Standard";
+import { Systems } from "@/components/dash/Systems";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { JourneyRail } from "@/components/layout/JourneyRail";
-import { JourneyCanvas } from "@/components/journey/JourneyCanvas";
-import { CaseFile } from "@/components/film/CaseFile";
-import { Chapter, ChapterStory } from "@/components/film/Chapter";
-import { Ecosystem } from "@/components/film/Ecosystem";
-import { Ending } from "@/components/film/Ending";
-import { Frontier } from "@/components/film/Frontier";
-import { Opening } from "@/components/film/Opening";
-import { PerformanceReel } from "@/components/film/PerformanceReel";
-import { Standard } from "@/components/film/Standard";
 import { content, type Locale } from "@/content";
 
-export type ChapterLink = { id: string; number: string; title: string; meta: string };
+export type SectionLink = { id: string; label: string };
 
-/** One way through the film: opening, chapters 01–05, then the ending. */
-function chapterIndex(locale: Locale): ChapterLink[] {
-  const t = content[locale];
-  return [
-    { id: "opening", number: "00", title: t.ui.parts.opening, meta: t.opening.title.join(" ") },
-    ...t.chapters.map((c) => ({ id: c.id, number: c.index, title: c.title, meta: c.company ? `${c.company} · ${c.period}` : c.period })),
-    { id: "ending", number: "06", title: t.ui.parts.ending, meta: t.ending.title },
-  ];
-}
+const SECTIONS = ["overview", "experience", "systems", "performance", "projects", "stack", "roadmap", "contact"] as const;
 
+/** The whole portfolio as one dashboard: a sidebar of sections, and panels in each. */
 export function Home({ locale }: { locale: Locale }) {
   const t = content[locale];
-  const index = chapterIndex(locale);
-  const caseFile = (id?: string) => {
-    const study = t.caseStudies.find((s) => s.id === id);
-    return study ? (
-      <div className="shell pb-24 lg:pb-32">
-        <CaseFile study={study} labels={t.ui} />
-      </div>
-    ) : null;
-  };
-  const [foundation, scale, complexity, moso, frontier] = t.chapters;
+  const nav = t.ui.nav;
+  const sections: SectionLink[] = SECTIONS.map((id) => ({ id, label: nav[id] }));
+  const no = (id: (typeof SECTIONS)[number]) => String(SECTIONS.indexOf(id) + 1).padStart(2, "0");
+  const moso = t.chapters.find((c) => c.id === "job-moso");
+  const next = t.chapters.find((c) => c.id === "next");
 
   return (
     <>
-      <JourneyCanvas labels={t.ui.canvas} />
-      <SiteHeader locale={locale} profile={t.profile} chapters={index} labels={t.ui.header} />
-      <JourneyRail chapters={index} label={t.ui.rail.label} />
-      <main id="main" tabIndex={-1} className="relative z-10 outline-none">
-        <Opening opening={t.opening} profile={t.profile} />
+      <Sidebar locale={locale} profile={t.profile} sections={sections} labels={t.ui} />
+      <div className="lg:pl-64">
+        <main id="main" tabIndex={-1} className="mx-auto max-w-[80rem] px-5 pb-24 outline-none sm:px-8 lg:px-10">
+          <Overview locale={locale} t={t} />
 
-        <Chapter chapter={foundation} labels={t.ui}>
-          <ChapterStory chapter={foundation} labels={t.ui} />
-        </Chapter>
+          <Section id="experience" index={no("experience")} title={nav.experience} note={t.ui.experience.note}>
+            <Experience t={t} />
+          </Section>
 
-        <Chapter chapter={scale} labels={t.ui}>
-          <ChapterStory chapter={scale} labels={t.ui} />
-          {caseFile(scale.caseStudy)}
-        </Chapter>
-
-        <Chapter chapter={complexity} labels={t.ui}>
-          <ChapterStory chapter={complexity} labels={t.ui} />
-          {caseFile(complexity.caseStudy)}
-        </Chapter>
-
-        <Chapter chapter={moso} labels={t.ui}>
-          <ChapterStory chapter={moso} labels={t.ui} />
-          <div className="shell space-y-28 pb-28 lg:space-y-36 lg:pb-36">
-            <Ecosystem data={t.moso.ecosystem} labels={t.ui.ecosystem} />
-            <PerformanceReel data={t.moso.performance} labels={t.ui.performance} />
+          <Section id="systems" index={no("systems")} title={nav.systems} note={t.ui.systems.note}>
+            <Systems data={t.moso.ecosystem} labels={t.ui.systems} scale={moso?.scale} scaleNote={t.ui.experience.scaleNote} />
             <Standard data={t.moso.standard} attribution={t.ui.attribution} />
-          </div>
-          {caseFile(moso.caseStudy)}
-        </Chapter>
+          </Section>
 
-        <Chapter chapter={frontier} labels={t.ui}>
-          <ChapterStory chapter={frontier} labels={t.ui} />
-          <Frontier data={t.frontier} />
-        </Chapter>
+          <Section id="performance" index={no("performance")} title={nav.performance} note={t.moso.performance.intro}>
+            <Performance data={t.moso.performance} labels={t.ui.performance} />
+            <LiveCheck
+              data={t.moso.live}
+              locale={t.ui.footer.dateLocale}
+              historyUrl={`${t.profile.links.source}/commits/master/src/content/live-perf.json`}
+            />
+          </Section>
 
-        <Ending ending={t.ending} profile={t.profile} labels={t.ui.ending} parts={t.ui.parts} />
-      </main>
-      <SiteFooter profile={t.profile} labels={t.ui.footer} />
+          <Section id="projects" index={no("projects")} title={nav.projects} note={t.ui.projects.note}>
+            <Projects t={t} />
+          </Section>
+
+          <Section id="stack" index={no("stack")} title={nav.stack} note={t.frontier.toolkitNote}>
+            <Stack data={t.frontier} />
+          </Section>
+
+          <Section id="roadmap" index={no("roadmap")} title={nav.roadmap} note={next?.lead}>
+            <Roadmap data={t.frontier} />
+          </Section>
+
+          <Section id="contact" index={no("contact")} title={nav.contact}>
+            <Contact locale={locale} t={t} />
+          </Section>
+        </main>
+        <SiteFooter profile={t.profile} labels={t.ui.footer} />
+      </div>
     </>
   );
 }

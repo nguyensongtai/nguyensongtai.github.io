@@ -12,24 +12,6 @@ export const profile: typeof en.profile = {
   location: "TP. Hồ Chí Minh, Việt Nam",
 };
 
-export const opening: typeof en.opening = {
-  ...en.opening,
-  kicker: "Một bộ phim tài liệu tương tác",
-  title: ["Phía sau", "dòng code"],
-  tagline: "Mỗi hệ thống đều có một câu chuyện",
-  subtitle: "Xây dựng hệ thống. Giải quyết vấn đề. Tạo nên những trải nghiệm số có ý nghĩa.",
-  intro:
-    "Tôi là Nguyễn Song Tài, Software Engineer với hơn 5 năm kinh nghiệm xây dựng sản phẩm số, nền tảng có khả năng mở rộng và hệ thống thông minh.",
-  start: "Bắt đầu hành trình",
-  explore: "Khám phá dự án",
-  credits: [
-    { label: "Nhân vật", value: "Nguyễn Song Tài" },
-    { label: "Bối cảnh", value: "TP. Hồ Chí Minh" },
-    { label: "Thời lượng", value: "2020 — nay" },
-  ],
-  scroll: "Cuộn để xem",
-};
-
 const [c1, c2, c3, c4, c5] = en.chapters;
 
 export const chapters: Chapter[] = [
@@ -38,7 +20,6 @@ export const chapters: Chapter[] = [
     title: "Nền móng",
     period: "11/2020 — 03/2022",
     context: "Digital agency phục vụ khách hàng doanh nghiệp, trong đó có Nissan và Philippine Airlines",
-    message: "Mọi hệ thống tốt đều bắt đầu từ một nền móng vững chắc.",
     lead: "Chương đầu tiên trong sự nghiệp của tôi là ở một digital agency, xây dựng giao diện cho các thương hiệu lớn. Deadline cố định và quy trình review nghiêm ngặt khiến chất lượng trở thành một phần của công việc, không phải bước làm sau.",
     points: [
       "Xây dựng giao diện React responsive cho cổng thương mại điện tử và trình cấu hình xe của Nissan",
@@ -52,7 +33,6 @@ export const chapters: Chapter[] = [
     title: "Xây dựng ở quy mô lớn",
     period: "04/2022 — 03/2024",
     context: "Sàn thương mại điện tử mua bán xe máy tại Việt Nam",
-    message: "Làm ra sản phẩm là một chuyện. Làm cho sản phẩm chạy được ở quy mô lớn là chuyện khác.",
     lead: "Ở OKXE, giao diện chính là việc kinh doanh: một sàn nơi mọi người đăng bán, tìm kiếm và mua xe máy. Trên các trang tin đăng nhiều truy cập, tốc độ tải quyết định cách người dùng duyệt tin.",
     points: [
       "Phát triển tính năng đăng tin, tìm kiếm và bộ lọc, thanh toán và dashboard người bán trong team Agile/Scrum",
@@ -70,7 +50,6 @@ export const chapters: Chapter[] = [
     title: "Độ phức tạp & kiến trúc",
     period: "03/2024 — 03/2025",
     context: "CRM đa tenant cho các salon làm đẹp tại Hàn Quốc",
-    message: "Kỹ thuật tốt không chỉ là viết code. Đó là thiết kế những hệ thống vận hành ăn khớp với nhau.",
     lead: "Một CRM mà nhân viên salon dùng cả ngày. Dữ liệu của từng salon phải tách biệt, và một thư viện component phải phục vụ nhiều theme của các tenant mà không làm hỏng theme nào.",
     points: [
       "Xây dựng bảng dữ liệu, lịch đặt hẹn và form đặt lịch từ bản Figma của team sản phẩm Hàn Quốc",
@@ -85,7 +64,6 @@ export const chapters: Chapter[] = [
     title: "Vượt ra ngoài full-stack",
     period: "04/2025 — nay",
     context: "Sàn bất động sản PropTech tại Việt Nam: web cho người dùng, nền tảng video, quản trị/CRM, ứng dụng mobile và dịch vụ AI",
-    message: "Từ xây dựng giao diện đến kiến tạo cả một hệ sinh thái.",
     lead: "MOSO là nơi công việc của tôi không còn dừng ở trình duyệt. Bên cạnh web cho người dùng, tôi xây dựng nền tảng video từ đầu, làm công cụ quản trị, backend và background job, dựng pipeline triển khai và đóng góp cho dịch vụ trợ lý AI.",
     scale: "Hơn 57.000 tin đăng đã xuất bản · hơn 170.000 tài khoản đăng ký",
   },
@@ -93,7 +71,6 @@ export const chapters: Chapter[] = [
     ...c5,
     title: "Chân trời tiếp theo",
     period: "Những gì phía trước",
-    message: "Hành trình chưa dừng lại ở đây.",
     lead: "Đây là định hướng, không phải thành tích. Một phần nối tiếp những gì tôi đang làm ở MOSO; phần còn lại là nơi tôi chủ động hướng tới.",
   },
 ];
@@ -239,6 +216,32 @@ export const moso: typeof en.moso = {
     ],
   },
 
+  live: {
+    ...en.moso.live,
+    label: "Kiểm chứng trực tiếp",
+    title: "Đừng chỉ tin lời tôi.",
+    intro:
+      "Các con số ở trên được đo trong lúc tôi làm việc. Bảng này thì khác: mỗi tuần một GitHub Action đo lại các trang đang chạy thật bằng Lighthouse và commit kết quả, dù tốt hơn hay tệ hơn.",
+    pages: {
+      "video-home": "Trang chủ",
+      "video-watch": "Trang xem",
+      "video-shorts": "Shorts",
+      "web-home": "Trang chủ",
+      "web-search": "Kết quả tìm kiếm",
+    },
+    score: "Điểm",
+    trend: "LCP qua các lần đo gần đây",
+    rating: { good: "Tốt", mid: "Cần cải thiện", poor: "Kém" },
+    measured: "Lần đo gần nhất",
+    method: "mobile · trung vị của {runs} lần chạy",
+    environments: { "github-actions": "máy chạy GitHub Actions", local: "máy của tôi" },
+    caveat:
+      "Số đo lab dao động giữa các lần chạy và giữa các máy, nên sẽ không khớp tuyệt đối với số trước và sau ở trên. Các site này cũng là sản phẩm của cả team và vẫn thay đổi sau phần việc của tôi.",
+    verify: "Tự kiểm tra",
+    verifyHint: "mở PageSpeed Insights",
+    history: "Toàn bộ các lần đo",
+  },
+
   standard: {
     ...en.moso.standard,
     label: "Kiến trúc",
@@ -279,12 +282,10 @@ export const frontier: typeof en.frontier = {
   })),
 };
 
-export const ending: typeof en.ending = {
+export const contact: typeof en.contact = {
   title: "Cùng xây dựng điều gì đó",
-  headline: ["Mỗi dòng code đều xây nên một điều gì đó.", "Mỗi ý tưởng đều bắt đầu từ đâu đó."],
   cta: "Bạn có một ý tưởng thú vị? Hãy cùng nhau hiện thực hoá nó.",
   write: "Gửi email cho tôi",
-  credits: "Liên hệ",
 };
 
 const study = (id: string) => en.caseStudies.find((s) => s.id === id)!;
@@ -445,41 +446,106 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+export const brief: typeof en.brief = {
+  ...en.brief,
+  kicker: "Tóm tắt một trang",
+  title: "Full-stack developer, thiên về frontend",
+  printNote: "Bản tương tác",
+  summary:
+    "Hơn 5 năm xây dựng nền tảng web trong PropTech, B2B SaaS và thương mại điện tử. Stack chính: React, Next.js, TypeScript, Tailwind CSS và Mantine. Ở MOSO tôi còn làm backend Node.js và MongoDB, background job, một service AI bằng Python và ứng dụng React Native, với trọng tâm là hiệu năng web trên di động và technical SEO.",
+  highlightsLabel: "Ba con số",
+  highlights: [
+    { ...en.brief.highlights[0], label: "LCP trang Shorts của video.moso.vn" },
+    { ...en.brief.highlights[1], label: "số commit trên moso.vn", note: "Người đóng góp nhiều nhất" },
+    { ...en.brief.highlights[2], label: "tải trang tin đăng ở OKXE nhanh hơn", note: "Hơn 1,5 triệu người dùng · hơn 2 triệu tin đăng" },
+  ],
+  experienceLabel: "Kinh nghiệm",
+  mosoPoints: [
+    "Người đóng góp nhiều nhất cho moso.vn (~50% số commit): xác thực, luồng đăng tin bán và cho thuê, tìm kiếm trên bản đồ, trang chi tiết tin đăng và trang dự án",
+    "Xây dựng video.moso.vn từ đầu với vai trò developer chính: feed, trang xem HLS, Shorts, bình luận, kênh và creator studio",
+    "Giảm LCP production của video.moso.vn từ 4.2s xuống 1.8s (Shorts) và từ 5.7s xuống 3.4s (trang chủ); LCP đo lab của trang chi tiết tin đăng moso.vn từ 6.4s xuống 2.0s",
+    "Người đóng góp hàng đầu cho admin/CRM (~37% số commit); tính năng backend trên Node.js, MongoDB và Elasticsearch; job xử lý ảnh trên Cloud Run Jobs",
+    "Đóng góp cho service trợ lý AI dùng LangGraph (Python, FastAPI) và ứng dụng React Native; thiết lập CI và triển khai Docker + Google Cloud Build cho dự án mới",
+  ],
+  skillsLabel: "Kỹ năng",
+  educationLabel: "Học vấn",
+  education: { ...en.brief.education, title: "Cao đẳng Công nghệ thông tin", school: "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM" },
+  languagesLabel: "Ngôn ngữ",
+  languages: ["Tiếng Việt: bản ngữ", "Tiếng Anh: đọc và viết kỹ thuật tốt, giao tiếp nói cơ bản"],
+  contactLabel: "Liên hệ",
+  full: "Mở portfolio đầy đủ",
+  fullNote: "Bản dài: từng hệ thống, số đo và dự án một cách chi tiết.",
+  print: "In hoặc lưu PDF",
+  write: "Gửi email cho tôi",
+  meta: {
+    title: "Tóm tắt một trang",
+    description:
+      "Nguyễn Song Tài trong một trang: full-stack developer tại TP. Hồ Chí Minh với hơn 5 năm ở MOSO, Ahasoft, OKXE và Sutrix. Kinh nghiệm, ba con số, kỹ năng và liên hệ.",
+  },
+};
+
+export const overview: typeof en.overview = {
+  ...en.overview,
+  tagline: "Xây dựng hệ thống. Giải quyết vấn đề. Tạo nên những trải nghiệm số có ý nghĩa.",
+  intro:
+    "Tôi là Nguyễn Song Tài, Software Engineer với hơn 5 năm kinh nghiệm xây dựng sản phẩm số, nền tảng có khả năng mở rộng và hệ thống thông minh.",
+  primary: "Xem các hệ thống",
+  tiles: [
+    { value: "5+ năm", label: "xây dựng sản phẩm web", note: "Từ tháng 11/2020, qua bốn công ty" },
+    ...brief.highlights,
+  ],
+  facts: { status: "Trạng thái", location: "Địa điểm", localTime: "Giờ địa phương", focus: "Trọng tâm" },
+};
+
 export const meta: typeof en.meta = {
   lang: "vi",
   ogLocale: "vi_VN",
-  title: "Phía sau dòng code — Nguyễn Song Tài, Software Engineer",
+  title: "Nguyễn Song Tài — Software Engineer · Full-stack, Cloud, AI",
   description:
-    "Portfolio dạng phim tài liệu tương tác. Nguyễn Song Tài, Software Engineer tại TP. Hồ Chí Minh với hơn 5 năm xây dựng sản phẩm web: từ frontend ở Sutrix, OKXE và Ahasoft đến full-stack, cloud và AI ở MOSO.",
+    "Portfolio của Nguyễn Song Tài, Software Engineer tại TP. Hồ Chí Minh với hơn 5 năm xây dựng sản phẩm web: từ frontend ở Sutrix, OKXE và Ahasoft đến full-stack, cloud và AI ở MOSO, kèm các hệ thống và số đo.",
 };
 
 export const ui: typeof en.ui = {
   skip: "Chuyển đến nội dung",
   header: {
-    primaryNav: "Điều hướng chính",
-    chapters: "Các chương",
-    chapterIndex: "Mục lục các chương",
     downloadCv: "Tải CV",
+    brief: "Tóm tắt một trang",
     toDark: "Chuyển sang giao diện tối",
     toLight: "Chuyển sang giao diện sáng",
     language: "English",
     languageShort: "EN",
   },
-  parts: { opening: "Mở đầu", ending: "Kết", chapter: "Chương" },
-  rail: { label: "Các chương" },
-  chapter: {
-    company: "Công ty",
-    role: "Vai trò",
-    period: "Thời gian",
-    about: "Giới thiệu",
+  nav: {
+    label: "Các mục",
+    overview: "Tổng quan",
+    experience: "Kinh nghiệm",
+    systems: "Hệ thống",
+    performance: "Hiệu năng",
+    projects: "Dự án",
     stack: "Công nghệ",
-    scale: "Quy mô",
+    roadmap: "Lộ trình",
+    contact: "Liên hệ",
+  },
+  experience: {
+    note: "Bốn công ty từ tháng 11/2020, mới nhất ở trên.",
+    timeline: "Dòng thời gian sự nghiệp",
+    now: "nay",
     scaleNote: "Quy mô sản phẩm, kết quả của cả team",
-    did: "Những việc tôi đã làm",
-    caseFile: "Hồ sơ dự án",
+    stack: "Công nghệ",
+    results: "Kết quả",
+  },
+  systems: {
+    note: "MOSO là sàn bất động sản PropTech gồm web cho người dùng, nền tảng video, công cụ quản trị, ứng dụng mobile và dịch vụ AI. Đây là những gì tôi đã làm ở từng phần.",
+    stack: "Công nghệ",
+    myRole: "Vai trò của tôi",
+    select: "Các phần của nền tảng MOSO",
+    scale: "Quy mô nền tảng",
+  },
+  performance: { before: "Trước", after: "Sau", change: "Thay đổi", page: "Trang", measured: "Nơi đo" },
+  projects: {
+    note: "Ba sản phẩm được trình bày chi tiết. Phần xem trước là bản dựng lại có tương tác với dữ liệu mẫu, không phải ảnh chụp sản phẩm thật.",
     open: "Mở",
     close: "Đóng",
-    caseNote: "Bản dựng lại có tương tác với dữ liệu mẫu, không phải ảnh chụp sản phẩm thật",
   },
   caseStudy: {
     role: "Vai trò",
@@ -495,24 +561,19 @@ export const ui: typeof en.ui = {
     details: "Chi tiết kỹ thuật",
   },
   attribution: { personal: "Tôi trực tiếp làm", outcome: "Kết quả từ phần tôi làm", team: "Quy mô sản phẩm / team" },
-  ecosystem: { stack: "Công nghệ", myRole: "Vai trò của tôi", select: "Các phần của nền tảng MOSO" },
-  performance: { before: "Trước", after: "Sau" },
-  ending: {
+  contact: {
     email: "Email",
     linkedin: "LinkedIn",
     github: "GitHub",
     website: "Website",
     copy: "Sao chép email",
     copied: "Đã sao chép",
-    downloadCv: "Tải CV",
     portrait: "Chân dung Nguyễn Song Tài",
-    caption: "Nguyễn Song Tài · TP. Hồ Chí Minh",
   },
   footer: {
-    thanks: "Cảm ơn bạn đã xem",
-    built: "Tự thiết kế và xây dựng bằng Next.js, TypeScript, Tailwind CSS, three.js và Motion.",
+    thanks: "Cảm ơn bạn đã đọc",
+    built: "Tự thiết kế và xây dựng bằng Next.js, TypeScript, Tailwind CSS và Motion.",
     source: "Xem mã nguồn",
     dateLocale: "vi-VN",
   },
-  canvas: { loading: "Đang tải thước phim", next: "Tiếp" },
 };

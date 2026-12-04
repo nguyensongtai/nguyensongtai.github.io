@@ -1,4 +1,4 @@
-import type { CaseStudy, Chapter, PerfGroup, SystemNode } from "./types";
+import type { Attribution, CaseStudy, Chapter, PerfGroup, SystemNode } from "./types";
 
 /**
  * Single source of truth for the English site. Every fact and figure comes from
@@ -24,34 +24,17 @@ export const profile = {
   },
 };
 
-export const opening = {
-  kicker: "An interactive documentary",
-  title: ["Beyond", "the Code"],
-  tagline: "Every system has a story",
-  subtitle: "Building systems. Solving problems. Creating meaningful digital experiences.",
-  intro:
-    "I'm Nguyen Song Tai — a Software Engineer with 5+ years of experience building digital products, scalable platforms, and intelligent systems.",
-  start: "Start the Journey",
-  explore: "Explore My Work",
-  credits: [
-    { label: "Featuring", value: "Nguyen Song Tai" },
-    { label: "Set in", value: "Ho Chi Minh City" },
-    { label: "Running time", value: "2020 — today" },
-  ],
-  scroll: "Scroll to play",
-};
-
-/** The five chapters. Each one is a company or a direction, in order. */
+/** Four companies in order, then where I am heading next. */
 export const chapters: Chapter[] = [
   {
-    id: "chapter-1",
+    id: "job-sutrix",
+    span: ["2020-11", "2022-03"],
     index: "01",
     title: "The Foundation",
     period: "Nov 2020 — Mar 2022",
     company: "Sutrix Solutions",
     role: "Frontend Developer",
     context: "Digital agency serving enterprise clients, including Nissan and Philippine Airlines",
-    message: "Every great system begins with a strong foundation.",
     lead: "My first professional chapter was at a digital agency, building interfaces for enterprise brands. Fixed deadlines and strict reviews made quality part of the work, not a step after it.",
     points: [
       "Built responsive React interfaces for Nissan's e-commerce and car-configurator portals",
@@ -62,14 +45,14 @@ export const chapters: Chapter[] = [
     stack: ["React", "SCSS", "WCAG 2.1", "Responsive design"],
   },
   {
-    id: "chapter-2",
+    id: "job-okxe",
+    span: ["2022-04", "2024-03"],
     index: "02",
     title: "Building at Scale",
     period: "Apr 2022 — Mar 2024",
     company: "OKXE",
     role: "Frontend Developer",
     context: "Motorcycle e-commerce marketplace in Vietnam",
-    message: "Building products is one thing. Building for scale is another.",
     lead: "At OKXE the interface was the business: a marketplace where people list, search for and buy motorcycles. On high-traffic listing pages, load time shaped how people browsed.",
     points: [
       "Developed listing creation, search and filters, checkout and the seller dashboard in an Agile/Scrum team",
@@ -85,14 +68,14 @@ export const chapters: Chapter[] = [
     caseStudy: "okxe",
   },
   {
-    id: "chapter-3",
+    id: "job-ahasoft",
+    span: ["2024-03", "2025-03"],
     index: "03",
     title: "Complexity & Architecture",
     period: "Mar 2024 — Mar 2025",
     company: "Ahasoft",
     role: "Frontend Developer",
     context: "Multi-tenant beauty-salon CRM for shops in Korea",
-    message: "Good engineering is not just about writing code. It's about designing systems that work together.",
     lead: "A CRM that salon staff use all day. Every salon's data had to stay its own, and one component library had to serve many tenant themes without breaking any of them.",
     points: [
       "Built data tables, booking calendars and booking forms from the Korean product team's Figma specs",
@@ -105,25 +88,24 @@ export const chapters: Chapter[] = [
     caseStudy: "salon",
   },
   {
-    id: "chapter-4",
+    id: "job-moso",
+    span: ["2025-04"],
     index: "04",
     title: "Beyond Full-Stack",
     period: "Apr 2025 — Present",
     company: "MOSO",
     role: "Software Engineer (Full-Stack)",
     context: "PropTech real-estate marketplace in Vietnam: consumer web, video platform, admin/CRM, mobile app and AI services",
-    message: "From building interfaces to engineering entire ecosystems.",
     lead: "MOSO is where my work stopped ending at the browser. Next to the consumer web, I built a video platform from scratch, work on the admin tools, the backend and background jobs, set up delivery pipelines and contribute to the AI assistant service.",
     stack: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB", "Elasticsearch", "Python", "Google Cloud"],
     scale: "57,000+ published listings · 170,000+ registered accounts",
     caseStudy: "moso",
   },
   {
-    id: "chapter-5",
+    id: "next",
     index: "05",
     title: "The Next Frontier",
     period: "What comes next",
-    message: "The journey doesn't end here.",
     lead: "These are directions, not achievements. Some grow out of work I already do at MOSO; the rest is where I'm deliberately heading.",
   },
 ];
@@ -301,6 +283,34 @@ export const moso = {
     ],
   },
 
+  /** Labels for the weekly re-measurement in live-perf.json (see scripts/measure-live.mjs). */
+  live: {
+    label: "Live check",
+    title: "Don't take my word for it.",
+    intro:
+      "The figures above were measured while I did the work. This table is different: a GitHub Action re-measures the live pages with Lighthouse every week and commits whatever it finds, better or worse.",
+    pages: {
+      "video-home": "Home",
+      "video-watch": "Watch",
+      "video-shorts": "Shorts",
+      "web-home": "Home",
+      "web-search": "Search results",
+    } as Record<string, string>,
+    lcp: "LCP",
+    cls: "CLS",
+    score: "Score",
+    trend: "LCP over the last readings",
+    rating: { good: "Good", mid: "Needs improvement", poor: "Poor" },
+    measured: "Last measured",
+    method: "mobile · median of {runs} runs",
+    environments: { "github-actions": "GitHub Actions runner", local: "my own machine" } as Record<string, string>,
+    caveat:
+      "Lab readings move between runs and machines, so they will not match the before-and-after figures exactly. The live sites are also a team product that keeps changing after my work.",
+    verify: "Test it yourself",
+    verifyHint: "opens PageSpeed Insights",
+    history: "Every past reading",
+  },
+
   standard: {
     label: "Architecture",
     title: "One frontend standard, nine production repositories.",
@@ -345,12 +355,10 @@ export const frontier = {
   ],
 };
 
-export const ending = {
+export const contact = {
   title: "Let's build something",
-  headline: ["Every line of code builds something.", "Every idea starts somewhere."],
   cta: "Have an interesting idea? Let's build it together.",
   write: "Write to me",
-  credits: "Credits",
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -565,43 +573,112 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+/**
+ * The one-page summary (/brief): the same facts on one page, for readers who skim.
+ * Experience comes from `chapters`; only MOSO needs its own short list here.
+ */
+export const brief = {
+  kicker: "One-page summary",
+  title: "Full-stack developer, frontend-focused",
+  stackLine: "React · Next.js · TypeScript · Node.js",
+  printNote: "Interactive version",
+  summary:
+    "5+ years building web platforms in PropTech, B2B SaaS and e-commerce. Core stack: React, Next.js, TypeScript, Tailwind CSS and Mantine. At MOSO I also work on the Node.js and MongoDB backend, background jobs, a Python AI service and the React Native app, with a strong focus on mobile web performance and technical SEO.",
+  highlightsLabel: "Three numbers",
+  highlights: [
+    { value: "4.2s → 1.8s", label: "Shorts LCP on video.moso.vn", note: "Production · Lighthouse mobile", attribution: "personal" },
+    { value: "~50%", label: "of commits on moso.vn", note: "Its largest contributor", attribution: "personal" },
+    { value: "~30%", label: "faster listing pages at OKXE", note: "1.5M+ users · 2M+ listings", attribution: "personal" },
+  ] satisfies { value: string; label: string; note: string; attribution: Attribution }[],
+  experienceLabel: "Experience",
+  mosoPoints: [
+    "Largest contributor to moso.vn (~50% of commits): auth, the sale and rent listing flow, map search, listing detail and project pages",
+    "Built video.moso.vn from scratch as its main developer: feed, HLS watch page, Shorts, comments, channels and a creator studio",
+    "Cut production LCP on video.moso.vn from 4.2s to 1.8s (Shorts) and 5.7s to 3.4s (home); lab LCP on moso.vn listing detail from 6.4s to 2.0s",
+    "Top contributor to the admin/CRM (~37% of commits); backend features on Node.js, MongoDB and Elasticsearch; image jobs on Cloud Run Jobs",
+    "Contributed to the LangGraph AI assistant service (Python, FastAPI) and the React Native app; set up CI and Docker + Google Cloud Build deployment for new projects",
+  ],
+  skillsLabel: "Skills",
+  educationLabel: "Education",
+  education: { title: "College Diploma in Information Technology", school: "University of Science, VNU-HCM", period: "2017 — 2020" },
+  languagesLabel: "Languages",
+  languages: ["Vietnamese: native", "English: good reading and written technical communication, basic spoken"],
+  contactLabel: "Contact",
+  full: "Open the full portfolio",
+  fullNote: "The long version: every system, measurement and project in detail.",
+  print: "Print or save as PDF",
+  write: "Write to me",
+  meta: {
+    title: "One-page summary",
+    description:
+      "Nguyen Song Tai on one page: a full-stack developer in Ho Chi Minh City with 5+ years at MOSO, Ahasoft, OKXE and Sutrix. Experience, three numbers, skills and contact.",
+  },
+};
+
+/** The first screen of the dashboard: who I am, and the headline numbers. */
+export const overview = {
+  tagline: "Building systems. Solving problems. Creating meaningful digital experiences.",
+  intro:
+    "I'm Nguyen Song Tai, a Software Engineer with 5+ years of experience building digital products, scalable platforms and intelligent systems.",
+  primary: "Explore the systems",
+  tiles: [
+    { value: "5+ years", label: "building web products", note: "Since November 2020, at four companies" },
+    ...brief.highlights,
+  ] as { value: string; label: string; note: string; attribution?: Attribution }[],
+  facts: { status: "Status", location: "Location", localTime: "Local time", focus: "Focus" },
+};
+
 /** Page metadata, per language. */
 export const meta = {
   lang: "en",
   ogLocale: "en_US",
-  title: "Beyond the Code — Nguyen Song Tai, Software Engineer",
+  title: "Nguyen Song Tai — Software Engineer · Full-stack, Cloud, AI",
   description:
-    "An interactive documentary portfolio. Nguyen Song Tai, a Software Engineer in Ho Chi Minh City with 5+ years building web products: from frontend at Sutrix, OKXE and Ahasoft to full-stack, cloud and AI work at MOSO.",
+    "Portfolio of Nguyen Song Tai, a Software Engineer in Ho Chi Minh City with 5+ years building web products: from frontend at Sutrix, OKXE and Ahasoft to full-stack, cloud and AI work at MOSO, with the systems and the measurements.",
 };
 
 /** Interface copy (labels, buttons, headings) that is not portfolio content. */
 export const ui = {
   skip: "Skip to content",
   header: {
-    primaryNav: "Primary",
-    chapters: "Chapters",
-    chapterIndex: "Chapter index",
     downloadCv: "Download CV",
+    brief: "One-page summary",
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
     language: "Tiếng Việt",
     languageShort: "VI",
   },
-  parts: { opening: "Opening", ending: "Ending", chapter: "Chapter" },
-  rail: { label: "Chapters" },
-  chapter: {
-    company: "Company",
-    role: "Role",
-    period: "Period",
-    about: "About",
+  nav: {
+    label: "Sections",
+    overview: "Overview",
+    experience: "Experience",
+    systems: "Systems",
+    performance: "Performance",
+    projects: "Projects",
     stack: "Stack",
-    scale: "Scale",
+    roadmap: "Roadmap",
+    contact: "Contact",
+  },
+  experience: {
+    note: "Four companies since November 2020, newest first.",
+    timeline: "Career timeline",
+    now: "now",
     scaleNote: "Product scale, a team outcome",
-    did: "What I did",
-    caseFile: "Case file",
+    stack: "Stack",
+    results: "Results",
+  },
+  systems: {
+    note: "MOSO is a PropTech marketplace with a consumer web, a video platform, admin tools, a mobile app and AI services. This is what I built in each part.",
+    stack: "Stack",
+    myRole: "My role",
+    select: "Parts of the MOSO platform",
+    scale: "Platform scale",
+  },
+  performance: { before: "Before", after: "After", change: "Change", page: "Page", measured: "Measured" },
+  projects: {
+    note: "Three products in depth. The previews are interactive recreations with sample data, not production screenshots.",
     open: "Open",
     close: "Close",
-    caseNote: "Interactive recreation with sample data, not a production screenshot",
   },
   caseStudy: {
     role: "Role",
@@ -617,24 +694,19 @@ export const ui = {
     details: "Technical details",
   },
   attribution: { personal: "My work", outcome: "Outcome of my work", team: "Product / team scale" },
-  ecosystem: { stack: "Stack", myRole: "My role", select: "Parts of the MOSO platform" },
-  performance: { before: "Before", after: "After" },
-  ending: {
+  contact: {
     email: "Email",
     linkedin: "LinkedIn",
     github: "GitHub",
     website: "Website",
     copy: "Copy email",
     copied: "Copied",
-    downloadCv: "Download CV",
     portrait: "Portrait of Nguyen Song Tai",
-    caption: "Nguyen Song Tai · Ho Chi Minh City",
   },
   footer: {
-    thanks: "Thanks for watching",
-    built: "Designed and built by me with Next.js, TypeScript, Tailwind CSS, three.js and Motion.",
+    thanks: "Thanks for reading",
+    built: "Designed and built by me with Next.js, TypeScript, Tailwind CSS and Motion.",
     source: "View source",
     dateLocale: "en-US",
   },
-  canvas: { loading: "Loading the film", next: "Next" },
 };

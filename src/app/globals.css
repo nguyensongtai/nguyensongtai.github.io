@@ -3,31 +3,45 @@
 /* `light:` utilities apply when <html data-theme="light"> */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
-/* Dark (immersive) is the default; light restores the editorial palette. */
+/*
+ * An engineering dashboard: a dark page plane, panels one step up, one blue for
+ * the data marks and a gray for what they are compared against. Status colours
+ * (good / warning / critical) are reserved for state and always come with an
+ * icon and a label.
+ */
 :root,
 [data-theme="dark"] {
-  /* a dark editorial grade: near-black with a cool cast, warm off-white type, sunrise amber */
-  --paper: #0a0c12;
-  --paper-2: #11141c;
-  --ink: #f3f1ec;
-  --ink-2: #c9cbd2;
-  --muted: #8f939f;
-  --line: #242833;
-  --accent: #f0b464;
-  --accent-soft: #33260f;
-  --sig-ink: #f3e3c6;
+  --paper: #0b0d11;
+  --paper-2: #12151b;
+  --paper-3: #1a1e26;
+  --ink: #eceef2;
+  --ink-2: #b9bec9;
+  --muted: #8b919d;
+  --line: #252a34;
+  --accent: #338ced;
+  --accent-soft: #11263f;
+  --dim: #5b6472;
+  --good: #0aac23;
+  --warn: #fbb315;
+  --crit: #eb6263;
+  --sig-ink: #dbe7f8;
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --paper: #f4f1ea;
-  --paper-2: #ebe6da;
-  --ink: #121316;
-  --ink-2: #3c3e45;
-  --muted: #61636b;
-  --line: #d8d2c4;
-  --accent: #94500d;
-  --accent-soft: #f1e0c6;
-  --sig-ink: #3a2408;
+  --paper: #f5f6f8;
+  --paper-2: #ffffff;
+  --paper-3: #eef0f4;
+  --ink: #14171c;
+  --ink-2: #3c424d;
+  --muted: #5d6470;
+  --line: #dde1e8;
+  --accent: #1b64be;
+  --accent-soft: #e4effc;
+  --dim: #848d9c;
+  --good: #0aac23;
+  --warn: #fbb315;
+  --crit: #dc3c3d;
+  --sig-ink: #17406f;
   color-scheme: light;
 }
 
@@ -35,20 +49,24 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   /* Mono only styles labels and snippets, so the system face saves a font download. */
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-dim: var(--dim);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-crit: var(--crit);
 }
 
 @theme {
-  /* raised panels: stay dark in both themes (dark showcases on a light page) */
+  /* product previews: stay dark in both themes (dark showcases on a light page) */
   --color-night: #0b0e16;
   --color-night-2: #11151f;
   --color-night-3: #181d29;
@@ -73,20 +91,23 @@
   }
   ::selection {
     background: var(--color-accent);
-    color: var(--color-paper);
+    color: #fff;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
+  /* below the sticky bar and section strip on phones; the sidebar takes no height on desktop */
   section[id],
   article[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 7rem;
   }
-  /* title cards are full-bleed shots with their own top padding */
-  :is(#opening, #ending, section[id^="chapter-"]) {
-    scroll-margin-top: 0;
+  @media (min-width: 1024px) {
+    section[id],
+    article[id] {
+      scroll-margin-top: 1.5rem;
+    }
   }
 }
 
@@ -99,78 +120,30 @@
     padding-inline: 2rem;
   }
   @variant lg {
-    padding-inline: 3rem;
+    padding-inline: 2.5rem;
   }
 }
 
 @utility eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-/* ---- the journey ---- */
-/* Illustrated stand-in for the 3D scene: before three.js loads and without WebGL. */
-.journey-fallback {
-  --jf-glow: #ff9a5c;
-  --jf-city: #10162b;
-  --jf-far: #161c38;
-  --jf-mid: #10152b;
-  --jf-near: #0a0e1d;
-  --jf-road: #2b3355;
-  background: linear-gradient(180deg, #04060f 0%, #0b1230 45%, #2a2a55 62%, #10152b 63%);
-}
-[data-theme="light"] .journey-fallback {
-  --jf-glow: #ffb46b;
-  --jf-city: #8790b3;
-  --jf-far: #a9b2cf;
-  --jf-mid: #8e99bb;
-  --jf-near: #75809f;
-  --jf-road: #5b6485;
-  background: linear-gradient(180deg, #c9d6f0 0%, #e9e4ef 45%, #f7dcc4 62%, #8e99bb 63%);
+/* One surface for every card on the page. */
+@utility panel {
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  background: var(--color-paper-2);
 }
 
-/* Scrims: copy sits over the scene, so the scene darkens (or lightens) behind it. */
-.scrim-card {
-  background: linear-gradient(0deg, color-mix(in srgb, var(--paper) 96%, transparent) 0%, color-mix(in srgb, var(--paper) 78%, transparent) 34%, transparent 66%);
-}
-.scrim-opening {
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 22%),
-    linear-gradient(0deg, color-mix(in srgb, var(--paper) 96%, transparent) 0%, color-mix(in srgb, var(--paper) 72%, transparent) 42%, transparent 72%);
-}
-@media (min-width: 768px) {
-  .scrim-card {
-    background:
-      linear-gradient(0deg, color-mix(in srgb, var(--paper) 94%, transparent) 0%, color-mix(in srgb, var(--paper) 55%, transparent) 34%, transparent 58%),
-      linear-gradient(90deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 52%);
+/* The section strip on phones scrolls sideways without showing a scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
-  .scrim-opening {
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--paper) 70%, transparent) 0%, transparent 20%),
-      linear-gradient(0deg, color-mix(in srgb, var(--paper) 92%, transparent) 0%, transparent 46%),
-      linear-gradient(90deg, color-mix(in srgb, var(--paper) 86%, transparent) 0%, color-mix(in srgb, var(--paper) 50%, transparent) 40%, transparent 66%);
-  }
-}
-
-/* Film texture over the scene only (never over the copy): static grain and a vignette. */
-.film-grain {
-  opacity: 0.09;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.film-vignette {
-  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.45) 100%);
-}
-[data-theme="light"] .film-vignette {
-  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(40 28 10 / 0.18) 100%);
-}
-
-/* Title-card subtitle: a quiet band, like a caption on film. */
-.subtitle-band {
-  background: color-mix(in srgb, var(--paper) 55%, transparent);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 /* Case files open with a height transition where the browser supports it. */
@@ -184,111 +157,24 @@
   .case-file::details-content {
     block-size: 0;
     overflow: clip;
-    transition: block-size 0.55s var(--ease-out-expo), content-visibility 0.55s allow-discrete;
+    transition: block-size 0.5s var(--ease-out-expo), content-visibility 0.5s allow-discrete;
   }
   .case-file[open]::details-content {
     block-size: auto;
   }
 }
 
-/* Performance reel: bars shrink from "before" to "after" when a row plays. The
-   final state is the default, so without JavaScript the numbers are still right. */
+/* Performance: the "after" bar shrinks from the old value when its panel scrolls
+   into view. The final width is the default, so without JavaScript it is still right. */
 .perf-bar {
   width: var(--to);
-  transition: width 1.6s var(--ease-out-expo) 0.15s;
+  transition: width 1.2s var(--ease-out-expo) 0.1s;
 }
 [data-armed]:not([data-play]) .perf-bar {
   width: var(--from);
 }
 
-/* The standard: repositories light up one after another. */
-.repo-tile {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-  transition: transform 0.5s var(--ease-out-expo), background-color 0.5s ease, border-color 0.5s ease;
-  transition-delay: calc(var(--i) * 110ms);
-}
-[data-armed]:not([data-play]) .repo-tile {
-  transform: scale(0.92);
-  border-color: var(--line);
-  background-color: transparent;
-}
-
-/* Labels pinned to points in the 3D scene (positioned from JS, decorative only). */
-.journey-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  translate: -50% -150%;
-  opacity: 0;
-  padding: 3px 10px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 999px;
-  background: rgb(11 16 32 / 0.72);
-  color: #dfe6ff;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  transition: opacity 0.3s;
-  will-change: transform;
-}
-.journey-label--year {
-  color: #ffd9a8;
-}
-@media (max-width: 767px) {
-  /* on phones the horizon sits behind the hero copy */
-  .journey-label--year {
-    display: none;
-  }
-}
-.rail-label {
-  background: color-mix(in srgb, var(--paper) 82%, transparent);
-}
-
-@keyframes journey-load {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(250%); }
-}
-.journey-loader {
-  position: relative;
-  width: 28px;
-  height: 2px;
-  overflow: hidden;
-  background: rgb(255 255 255 / 0.2);
-}
-.journey-loader::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: #ffb46b;
-  animation: journey-load 1.1s ease-in-out infinite;
-}
-
-/* Opening copy fades in with CSS so the first paint never waits on JavaScript. */
-@keyframes fade-up {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
-}
-/* Vietnamese stacks diacritics above the cap height (ầ, ắ, ề): give them room, or the mask clips them. */
-:lang(vi) .word-mask {
-  padding-top: 0.24em;
-  margin-top: -0.24em;
-}
-:lang(vi) :is(h1, h2) {
-  line-height: 1.08;
-}
-.fade-up {
-  animation: fade-up 0.9s var(--ease-out-expo) both;
-  animation-delay: var(--d, 0ms);
-}
-
-/* Data packets travelling along the render pipeline. */
-@keyframes travel {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
-}
+/* The typing caret in the product previews. */
 @keyframes blink {
   50% { opacity: 0; }
 }
@@ -370,14 +256,31 @@
   }
 }
 
-@keyframes dash {
-  to { stroke-dashoffset: -12; }
+/* ---- the one-page summary, on paper ---- */
+@page {
+  size: A4;
+  margin: 11mm 12mm;
 }
-
-@keyframes scroll-cue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(260%); }
-}
-.scroll-cue {
-  animation: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+@media print {
+  /* always ink on white, whatever theme is on screen; the smaller root size
+     scales every rem on the page so it fits one sheet */
+  :root:has(.brief) {
+    --paper: #fff;
+    --paper-2: #fff;
+    --paper-3: #f4f4f4;
+    --ink: #111;
+    --ink-2: #2c2c2c;
+    --muted: #595959;
+    --line: #cfcfcf;
+    --accent: #1b64be;
+    --accent-soft: #e4effc;
+    color-scheme: light;
+    font-size: 11.2px;
+  }
+  .brief {
+    min-height: 0;
+  }
+  .brief article {
+    break-inside: avoid;
+  }
 }

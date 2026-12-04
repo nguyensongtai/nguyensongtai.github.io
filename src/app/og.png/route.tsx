@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { profile } from "@/content/portfolio";
+import { overview, profile } from "@/content/portfolio";
 
 export const dynamic = "force-static";
 
@@ -16,24 +16,37 @@ export function GET() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(180deg, #0a0c12 0%, #141826 55%, #3a2a1a 100%)",
-          color: "#f3f1ec",
-          padding: "64px 80px",
+          background: "#0b0d11",
+          color: "#eceef2",
+          padding: "60px 72px",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 5, color: "#8f939f" }}>
-          <span>AN INTERACTIVE DOCUMENTARY</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 3, color: "#8b919d" }}>
+          <span>{`${profile.role} · ${profile.disciplines.join(" · ")}`.toUpperCase()}</span>
           <span>HO CHI MINH CITY</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -7, lineHeight: 0.86 }}>BEYOND</div>
-          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -7, lineHeight: 0.92, color: "#f0b464" }}>THE CODE</div>
+          <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -5, lineHeight: 1 }}>{profile.name}</div>
+          <div style={{ marginTop: 20, fontSize: 32, color: "#b9bec9" }}>{overview.tagline}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26 }}>
-          <span>{profile.name}</span>
-          <span style={{ color: "#c9cbd2" }}>
-            {profile.role} · {profile.disciplines.join(" · ")} · {profile.years} years
-          </span>
+        <div style={{ display: "flex", gap: 16 }}>
+          {overview.tiles.map((tile) => (
+            <div
+              key={tile.label}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                flex: 1,
+                padding: "20px 22px",
+                border: "1px solid #252a34",
+                borderRadius: 14,
+                background: "#12151b",
+              }}
+            >
+              <span style={{ fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>{tile.value}</span>
+              <span style={{ marginTop: 8, fontSize: 18, color: "#8b919d" }}>{tile.label}</span>
+            </div>
+          ))}
         </div>
       </div>
     ),

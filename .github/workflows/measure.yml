@@ -1,0 +1,51 @@
+# Re-measures the live MOSO pages with Lighthouse once a week and commits the
+# reading to src/content/live-perf.json, which the site shows as "Live check".
+# The commit history of that file is the public record of every reading.
+name: Measure live performance
+
+on:
+  schedule:
+    - cron: "17 2 * * 1" # Mondays 09:17 in Ho Chi Minh City
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the reading
+  actions: write # start the deploy afterwards
+
+concurrency:
+  group: measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Measure
+        run: node scripts/measure-live.mjs
+      - name: Commit the reading
+        id: commit
+        run: |
+          if git diff --quiet -- src/content/live-perf.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/live-perf.json
+          git commit -m "Live check: reading of $(date -u +%F)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # A push made with GITHUB_TOKEN does not start other workflows, so the
+      # deploy is started explicitly.
+      - name: Deploy the new reading
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run static.yml --ref "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
