@@ -1,18 +1,18 @@
 {
   "tool": "Lighthouse 12.8.2",
   "environment": "github-actions",
-  "measuredAt": "2026-12-07T11:36:51.907Z",
+  "measuredAt": "2026-12-14T17:29:27.320Z",
   "pages": [
     {
       "id": "video-home",
       "site": "video.moso.vn",
       "url": "https://video.moso.vn/",
-      "lcp": 4.96,
+      "lcp": 5.03,
       "cls": 0,
-      "tbt": 191,
-      "score": 79,
+      "tbt": 42,
+      "score": 81,
       "runs": 3,
-      "measuredAt": "2026-12-07T11:36:51.907Z",
+      "measuredAt": "2026-12-14T17:29:27.320Z",
       "history": [
         {
           "at": "2026-12-04",
@@ -23,19 +23,24 @@
           "at": "2026-12-07",
           "lcp": 4.96,
           "score": 79
+        },
+        {
+          "at": "2026-12-14",
+          "lcp": 5.03,
+          "score": 81
         }
       ]
     },
     {
       "id": "video-watch",
       "site": "video.moso.vn",
-      "url": "https://video.moso.vn/watch/can-goc-2-mat-tien-3pn-du-an-hue-heritage-view-song-huong-gia-tu-cdt-6b165281094a644d29b84f61",
-      "lcp": 4.67,
+      "url": "https://video.moso.vn/watch/ban-nha-cap-4-hem-nguyen-van-hoa-tran-bien-103m-gia-2-85-ty-6b1fdaeaf7c52c3962420693",
+      "lcp": 5.37,
       "cls": 0,
-      "tbt": 78,
-      "score": 83,
+      "tbt": 70,
+      "score": 79,
       "runs": 3,
-      "measuredAt": "2026-12-07T11:36:51.907Z",
+      "measuredAt": "2026-12-14T17:29:27.320Z",
       "history": [
         {
           "at": "2026-12-04",
@@ -46,6 +51,11 @@
           "at": "2026-12-07",
           "lcp": 4.67,
           "score": 83
+        },
+        {
+          "at": "2026-12-14",
+          "lcp": 5.37,
+          "score": 79
         }
       ]
     },
@@ -53,12 +63,12 @@
       "id": "video-shorts",
       "site": "video.moso.vn",
       "url": "https://video.moso.vn/shorts",
-      "lcp": 4.82,
+      "lcp": 6.49,
       "cls": 0,
-      "tbt": 22,
-      "score": 82,
+      "tbt": 33,
+      "score": 76,
       "runs": 3,
-      "measuredAt": "2026-12-07T11:36:51.907Z",
+      "measuredAt": "2026-12-14T17:29:27.320Z",
       "history": [
         {
           "at": "2026-12-04",
@@ -69,6 +79,11 @@
           "at": "2026-12-07",
           "lcp": 4.82,
           "score": 82
+        },
+        {
+          "at": "2026-12-14",
+          "lcp": 6.49,
+          "score": 76
         }
       ]
     },
@@ -76,12 +91,12 @@
       "id": "web-home",
       "site": "moso.vn",
       "url": "https://moso.vn/",
-      "lcp": 6.01,
+      "lcp": 6.37,
       "cls": 0,
-      "tbt": 63,
-      "score": 74,
+      "tbt": 167,
+      "score": 72,
       "runs": 3,
-      "measuredAt": "2026-12-07T11:36:51.907Z",
+      "measuredAt": "2026-12-14T17:29:27.320Z",
       "history": [
         {
           "at": "2026-12-04",
@@ -92,6 +107,11 @@
           "at": "2026-12-07",
           "lcp": 6.01,
           "score": 74
+        },
+        {
+          "at": "2026-12-14",
+          "lcp": 6.37,
+          "score": 72
         }
       ]
     },
@@ -99,12 +119,12 @@
       "id": "web-search",
       "site": "moso.vn",
       "url": "https://moso.vn/mua-ban-nha-dat",
-      "lcp": 5.98,
+      "lcp": 6.71,
       "cls": 0,
-      "tbt": 146,
-      "score": 71,
+      "tbt": 200,
+      "score": 69,
       "runs": 3,
-      "measuredAt": "2026-12-07T11:36:51.907Z",
+      "measuredAt": "2026-12-14T17:29:27.320Z",
       "history": [
         {
           "at": "2026-12-04",
@@ -115,6 +135,11 @@
           "at": "2026-12-07",
           "lcp": 5.98,
           "score": 71
+        },
+        {
+          "at": "2026-12-14",
+          "lcp": 6.71,
+          "score": 69
         }
       ]
     }
